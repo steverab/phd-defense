@@ -1,0 +1,102 @@
+%  Colors
+\definecolor{uoft}{RGB}{6, 41, 88}
+\definecolor{vectorgray}{RGB}{29, 25, 26}
+\definecolor{vectorpink}{RGB}{209, 47, 125}
+\definecolor{backg}{RGB}{250, 250, 250}
+
+\colorlet{accentcolor}{uoft}
+
+\setbeamercolor{title}{fg=accentcolor}
+\setbeamercolor{frametitle}{fg=accentcolor, bg=white}
+
+\setbeamertemplate{navigation symbols}{}%remove navigation symbols
+
+% FRAME TITLE
+\setbeamertemplate{frametitle}{%
+    \usebeamerfont{frametitle}\hspace{-20pt}\underline{\insertframetitle}%
+    \vphantom{g}% To avoid fluctuations per frame
+    %\hrule% Uncomment to see desired effect, without a full-width hrule
+    %\par\hspace*{-\dimexpr0.5\paperwidth-0.5\textwidth}\rule[0.5\baselineskip]{\paperwidth}{0.4pt}
+    \par\vspace*{-\baselineskip}% <-- reduce vertical space after rule
+    \vspace{15pt}
+}
+
+% TITLE PAGE
+\setbeamertemplate{title page}
+{
+	
+	\vspace{20pt}
+	\begin{beamercolorbox}[sep=8pt,left]{title}
+		\centering
+		\usebeamerfont{title}\inserttitle \par%
+		\ifx\insertsubtitle\@empty%
+		\else%
+		\vskip0.25em%
+		{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+		\fi%
+	\end{beamercolorbox}%
+			\vspace{-12pt}
+			\color{accentcolor}\rule{1.0\textwidth}{1pt}
+	\begin{beamercolorbox}[sep=8pt,left]{author}
+		\usebeamerfont{author}\insertauthor
+	\end{beamercolorbox}
+	
+	\vspace{-5pt}
+	
+	\begin{beamercolorbox}[sep=8pt,left]{institute}
+		\usebeamerfont{institute}\insertinstitute
+	\end{beamercolorbox}
+	
+	\vspace{5pt}
+	
+	\begin{beamercolorbox}[sep=8pt,left]{date}
+		\centering \usebeamerfont{date}\insertdate
+	\end{beamercolorbox}\vskip0.5em
+	{\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+
+    \addtocounter{page}{-1}
+}
+
+% FOOTLINE
+\setbeamertemplate{footline}{
+%	{\color{accentcolor}\hrule}
+	\begin{tiny}
+		\leavevmode%
+		\hbox{%
+			\begin{beamercolorbox}[wd=.025\paperwidth,ht=5ex,dp=2ex,left]{foot1}%
+			\end{beamercolorbox}%
+			\begin{beamercolorbox}[wd=.4\paperwidth,ht=5ex,dp=2ex,left]{foot1}%
+				\fontsize{8}{5}\selectfont
+				\vspace{0.5pt}
+				\insertshorttitle
+			\end{beamercolorbox}%
+			\begin{beamercolorbox}[wd=.15\paperwidth,ht=5ex,dp=2ex,center]{foot2}%
+				\fontsize{8}{5}\selectfont
+				\vspace{0.5pt}
+				\insertframenumber
+			\end{beamercolorbox}
+			\begin{beamercolorbox}[wd=.39\paperwidth,ht=5ex,dp=2ex,right]{foot4}
+				\vspace{-2.5pt}
+				\hspace{1pt}
+				\includegraphics[scale=0.15]{logos/uoft_vector_text.pdf}
+			\end{beamercolorbox}
+			}%
+			\vskip0pt%
+		\end{tiny}
+		\vskip0pt
+	}
+
+% Use TUM-color circles for itemization	
+\setbeamercolor{structure}{fg=accentcolor}
+\setbeamertemplate{itemize items}[circle]
+
+\AtBeginSection[]{
+	\begin{frame}[plain]
+		\vfill
+		\centering
+		\begin{beamercolorbox}[sep=8pt,center,shadow=true,rounded=true]{title}
+			\usebeamerfont{title}\insertsectionhead\par%
+		\end{beamercolorbox}
+		\vfill
+	\end{frame}
+}
