@@ -1,0 +1,4067 @@
+\documentclass[aspectratio=169, dvipsnames]{beamer}
+\usetheme{uoftvector}
+
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+\usepackage{amsmath, amssymb}
+\usepackage{amsfonts}
+\usepackage{caption}
+\usepackage{subfigure}
+\usepackage{transparent}
+\usepackage{bm}
+\usepackage{booktabs,arydshln}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{algorithmic}
+\usepackage{readarray}
+\usepackage{todonotes}
+\usepackage{float}
+\usepackage{csvsimple}
+\usepackage[normalem]{ulem}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage{gensymb}
+\usepackage{wasysym}
+\usepackage{oplotsymbl}
+\usepackage{ifsym}
+\usepackage{relsize}
+\usepackage{tabto}
+\usepackage{mathtools}
+\usepackage{filecontents}
+\usepackage{framed}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{dsfont}
+\usepackage{nicefrac}
+
+
+\pgfplotsset{compat=1.15}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{calc}
+\usetikzlibrary{colorbrewer}
+\usetikzlibrary{shapes}
+\usetikzlibrary{overlay-beamer-styles}
+\usepgfplotslibrary{colorbrewer}
+
+\newcommand{\nntd}[0]{\texttt{NNTD}\xspace}
+\newcommand{\sctd}[0]{\texttt{SPTD}\xspace}
+\newcommand{\osp}[0]{\texttt{OSP}\xspace}
+\newcommand{\sat}[0]{\texttt{SAT}\xspace}
+\newcommand{\sr}[0]{\texttt{SR}\xspace}
+\newcommand{\msp}[0]{\texttt{MSP}\xspace}
+\newcommand{\sn}[0]{\texttt{SN}\xspace}
+\newcommand{\dg}[0]{\texttt{DG}\xspace}
+\newcommand{\mcdo}[0]{\texttt{MCDO}\xspace}
+\newcommand{\de}[0]{\texttt{DE}\xspace}
+\newcommand{\minscore}[0]{minimum score\xspace}
+\newcommand{\avgscore}[0]{average score\xspace}
+\newcommand{\jmpscore}[0]{jump score\xspace}
+\newcommand{\varscore}[0]{variance score\xspace}
+\newcommand{\smin}[0]{$s_\text{min}$\xspace}
+\newcommand{\savg}[0]{$s_\text{avg}$\xspace}
+\newcommand{\sjmp}[0]{$s_\text{jmp}$\xspace}
+\newcommand{\svar}[0]{$s_\text{var}$\xspace}
+\newcommand{\fp}[0]{false-positive\xspace}
+\newcommand{\fps}[0]{false-positives\xspace}
+\newcommand{\ie}[0]{i.e.,\xspace}
+\newcommand{\eg}[0]{e.g.,\xspace}
+\newcommand{\smax}[0]{$s_\text{max}$\xspace}
+\newcommand{\ssum}[0]{$s_\text{sum}$\xspace}
+\newcommand{\upperbound}[0]{$\overline{\text{acc}}(a_\text{full},c)$}
+\newcommand{\realtradeoff}[0]{$\text{acc}(f,g,c)$}
+\newcommand{\accnormscore}[0]{$s_{a_\text{full}}(f,g)$}
+\newcommand{\temp}[0]{\texttt{TEMP}\xspace}
+
+\newcommand{\boxedblock}[1] {
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black, width=\linewidth]
+\centering
+\textbf{#1}
+\end{tcolorbox}  
+}
+
+\newcommand{\mainblock}[2] {
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering #1}]
+#2
+\end{tcolorbox}  
+}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw, solid,inner sep=1pt, line width=1pt] (char) {#1};}}
+
+\newcommand*{\bfrac}[2]{\genfrac{}{}{0pt}{}{#1}{#2}}
+
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+
+
+\newcommand{\tikzmark}[1]{\tikz[overlay,remember picture] \node (#1) {};}
+\newcommand{\DrawBox}[3][]{%
+    \tikz[overlay,remember picture]{
+    \draw[black,#1]
+      ($(#2)+(-0.5em,2.0ex)$) rectangle
+      ($(#3)+(0.75em,-0.75ex)$);}
+}
+
+\begin{filecontents*}{data.csv}
+x,easy,hard
+1,0,1
+2,1,1
+3,1,0
+4,0,1
+5,1,1
+6,0,1
+7,0,0
+8,0,1
+9,0,1
+10,0,0
+11,0,0
+12,0,0
+13,0,1
+14,0,1
+15,0,1
+16,0,0
+17,0,1
+18,0,1
+19,0,0
+20,0,0
+\end{filecontents*}
+
+\graphicspath{{./plots/}}
+
+\title[SR PhD Defense: Uncertainty-Driven Reliability]{Uncertainty-Driven Reliability: Selective Prediction and Trustworthy Deployment in Modern Machine Learning} 
+\subtitle{SGS Doctoral Final Oral Examination (FOE)}
+\date{August 8, 2025}
+\author{Stephan Rabanser \hspace{167pt} \texttt{\textcolor{accentcolor}{stephan@cs.toronto.edu}}\\
+}
+
+
+\institute[UofTVev]
+{
+	\vspace{10pt}
+	\begin{columns}[T]
+	    \begin{column}{.43\textwidth}
+	    	\centering
+	    	\normalsize
+	    	\includegraphics[height=0.25\textwidth]{logos/uoft_logo_text.pdf}\\
+	    \end{column}
+	    \begin{column}{.43\textwidth}
+	    	\centering
+	    	\normalsize
+	    	\includegraphics[height=0.25\textwidth]{logos/vector_logo_text.pdf}\\
+	    \end{column}
+	\end{columns}
+	\vspace{10pt}
+}
+
+
+\makeatletter
+
+\def\zapcolorreset{\let\reset@color\relax\ignorespaces}
+\def\colorrows#1{\noalign{\aftergroup\zapcolorreset#1}\ignorespaces}
+
+\makeatother
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+    \thispagestyle{empty}
+\end{frame}
+
+%----------------------------------
+
+\begin{frame}{ML Is Everywhere; Can We Trust It in High-Stakes Scenarios?}
+\centering 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.23\linewidth]{plots/ad.jpg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/mh.jpg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/cl.jpg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/cj.jpg}
+\end{figure}
+\vfill
+\boxedblock{Reliable Uncertainty Quantification Is Fundamental for Trustworthy ML!} 
+    \blfootnote{Image credit: \url{unsplash.com}}
+\end{frame}
+
+\begin{frame}{Selective Prediction: Reliable Decision-Making Under Uncertainty}
+\centering
+\vspace{10pt}
+    \resizebox{\linewidth}{!}{
+    \begin{tikzpicture}[node distance=1cm,  % sets the default distance between nodes
+  auto]
+
+  \visible<1-5>{
+    \node[draw, line width=1pt, align=center] (x) {Input $x$};
+
+    \node[right=of x, draw, line width=1pt, align=center] (f) {\includegraphics[width=35pt]{plots/model.pdf}\\ML Model $f$};
+    
+    \node[right=of f, draw, line width=1pt, align=center] (y) {Output $\hat{y}$};
+
+    \draw[->, line width=1pt] (x) -- (f);
+    \draw[->, line width=1pt] (f) -- (y);
+  }
+
+  \visible<2-5>{
+    
+\node[below=of f, draw, line width=1pt, align=center, yshift=-15pt] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+
+
+\draw[->,  line width=1pt] (x) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=1pt] (f) to [out=270, in=90] (unc);
+\draw[->,  line width=1pt] (y) to [out=270, in=90, looseness=1.5] (unc);
+  }
+
+  \visible<3-5>{
+
+\node[right=of y, diamond, draw, line width=1pt, align=center, fill = Cyan!50, xshift=15pt, yshift=-61pt, aspect=1.25] (pred) {Predict?\\$g(x) \stackrel{?}{\geq} \tau$};
+
+\draw[->, line width=1pt] (unc) to [out=0, in=180] (pred);
+\draw[->, line width=1pt] (y) to [out=0, in=180] (pred);
+
+}
+
+  \visible<4-5>{
+
+\node[above=of pred, draw, Green, line width=1pt, align=center] (acc) {Return $\hat{y}$};
+\node[below=of pred, draw, Red, line width=1pt, align=center] (rej) {Reject $\bot$};
+
+\draw[->, line width=1pt, Green] (pred) -- node[right] {Yes} (acc);
+\draw[->, line width=1pt, Red] (pred) -- node[right] {No} (rej);
+
+}
+
+\visible<5-5>{
+\node[right=of pred, xshift=-20pt] (cov_acc) {
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+			axis on top,
+		  xlabel=Coverage,
+		  ylabel=Accuracy,
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=1pt},
+		  width=5cm,
+		  height=6cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		 
+		  \addplot+[mark={},line width=2pt,Cyan,name path=C, domain=0:\afull/2] {1};
+		  	  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=D, domain=0.195:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		 
+		\end{axis}
+		\end{tikzpicture}
+};
+}
+
+\visible<6-6>{
+
+    \node[draw, line width=1pt, align=center, lightgray] (x) {Input $x$};
+
+    \node[right=of x, draw, line width=2pt, align=center] (f) {\includegraphics[width=35pt]{plots/model.pdf}\\ML Model $f$};
+    
+    \node[right=of f, draw, line width=2pt, align=center] (y) {Output $\hat{y}$};
+
+    \draw[->, line width=1pt, lightgray] (x) -- (f);
+    \draw[->, line width=2pt] (f) -- (y);
+    
+\node[below=of f, draw, line width=2pt, align=center, yshift=-15pt] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+\draw[->,  line width=1pt, lightgray] (x) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=2pt] (f) to [out=270, in=90] (unc);
+\draw[->,  line width=2pt] (y) to [out=270, in=90, looseness=1.5] (unc);
+
+\node[right=of y, diamond, draw, line width=1pt, align=center, xshift=15pt, yshift=-61pt, aspect=1.25, lightgray] (pred) {Predict?\\$g(x) \stackrel{?}{\geq} \tau$};
+
+\draw[->, line width=1pt, lightgray] (unc) to [out=0, in=180] (pred);
+\draw[->, line width=1pt, lightgray] (y) to [out=0, in=180] (pred);
+
+
+\node[above=of pred, draw, lightgray, line width=1pt, align=center] (acc) {Return $\hat{y}$};
+\node[below=of pred, draw, lightgray, line width=1pt, align=center] (rej) {Reject $\bot$};
+
+\draw[->, line width=1pt, lightgray] (pred) -- node[right] {Yes} (acc);
+\draw[->, line width=1pt, lightgray] (pred) -- node[right] {No} (rej);
+
+\node[right=of pred, xshift=-20pt] (cov_acc) {
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+			axis on top,
+		  xlabel={\textcolor{lightgray}{Coverage}},
+		  ylabel={\textcolor{lightgray}{Accuracy}},
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=1pt, lightgray},
+		  xticklabel style={lightgray},
+        	yticklabel style={lightgray},
+		  width=5cm,
+		  height=6cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		 
+		  \addplot+[mark={},line width=1pt,lightgray,name path=C, domain=0:\afull/2] {1};
+		  	  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=D, domain=0.195:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		 
+		\end{axis}
+		\end{tikzpicture}
+};
+
+
+	\node[draw, vectorpink, line width=2pt, above=of unc, yshift=-25pt, xshift=70pt, align=center, fill=vectorpink!20] (pap1) {\circled{1} [\textbf{R}TH+25] TMLR};
+	\draw[->, line width=2pt, vectorpink] (pap1) to [out=90, in=340] (f);
+	\draw[->, line width=2pt, vectorpink] (pap1) to [out=90, in=240] (y);
+	\draw[->, line width=2pt, vectorpink] (pap1) to [out=270, in=20] (unc);
+	
+	\node[below=of unc, xshift=135pt, yshift=10pt] () {
+	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black, width=470pt]
+\centering
+\Large
+\textbf{\circled{1} Selective Prediction via Training Dynamics}
+\end{tcolorbox}	
+	};
+}
+
+\end{tikzpicture}
+}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{1}} Deep Ensembling [BAC17]}
+	\begin{columns}[T]
+	    \begin{column}{.66\textwidth}
+        \setlength{\leftmargini}{0.5em}
+			\begin{itemize}
+				\item Ensembling is a performant UQ technique to bootstrap predictive variance using model (dis-)agreement.
+				\item Don't train a single model, train multiple!
+				\item Randomness of data selection and hyperparameters.
+				\item Use variance across models as rejection signal:
+				\vspace{-5pt}
+				\begin{align*}
+					\text{Var}[\hat{y}] = \sigma^2 & = \frac{1}{M-1} \sum_{m=1}^{M}(f_{\bm{\theta}_m}(x) - \hat{y})^2
+				\end{align*}
+			\end{itemize}
+			\vspace{-5pt}
+            \visible<2->{
+            \boxedblock{Instead of learning $M$ models, can we ensemble predictions from a single model?}
+            }
+	    \end{column}
+	    \hspace{-10pt}
+	    \begin{column}{.33\textwidth}
+		
+		\begin{figure}
+    \centering
+    \footnotesize
+    \vspace{-10pt}
+    \begin{tikzpicture}[node distance=0.7cm]
+    
+    \node[draw, thick, text centered] (x) {Input $x$};
+    
+%    \node[draw, thick, text centered, above=of x] (f) {Model $f_{\bm{\theta}}(\cdot)$};
+    
+    \node[draw, thick, text width = 1.2cm, text centered, above=of x, xshift=-1.5cm, yshift=-5pt] (f1) {
+    \includegraphics[width=30pt]{nn1.pdf} $f_{\bm{\theta}_1}(\cdot)$
+    };
+    
+    \node[draw, thick, text width = 1.2cm, text centered, above=of x, yshift=-5pt] (f2) {
+    \includegraphics[width=30pt]{nn2.pdf} $f_{\bm{\theta}_2}(\cdot)$
+    };
+    
+    \node[draw, thick, text width = 1.2cm, text centered, above=of x, xshift=1.5cm, yshift=-5pt] (f3) {
+    \includegraphics[width=30pt]{nn3.pdf} $f_{\bm{\theta}_3}(\cdot)$
+    };
+    
+    \node[draw, thick, text centered, above=of f2, xshift=-1cm] (mu) {Mean $\mu$};
+    \node[draw, thick, text centered, above=of f2, xshift=1cm] (var) {Variance $\sigma^2$};
+    
+    \node[draw, thick, text width = 2cm, text centered, above=of f2, yshift=1cm] (dist) {
+    \includegraphics[width=30pt]{gauss.pdf} $\mathcal{N}(y|\mu,\sigma^2)$
+    };
+
+	\draw [->, thick] (x) to [out=90,in=270] (f1);
+	\draw [->, thick] (x) to [out=90,in=270] (f2);
+	\draw [->, thick] (x) to [out=90,in=270] (f3);
+	\draw [->, thick] (f1) to  (mu);
+	\draw [->, thick] (f1) to [out=60,in=220] (var);
+	\draw [->, thick] (f2) to  (mu);
+	\draw [->, thick] (f2) to  (var);
+	\draw [->, thick] (f3) to [out=120,in=320] (mu);
+	\draw [->, thick] (f3) to  (var);
+	\draw [->, thick] (mu) to [out=90,in=270] (dist);
+	\draw [->, thick] (var) to [out=90,in=270] (dist);
+	
+	\end{tikzpicture}
+	\end{figure}
+		
+	    \end{column}
+	\end{columns}
+	\blfootnote{\tiny\begin{flushleft}
+\vspace{-10pt}
+ [BAC17]: Simple and Scalable Predictive Uncertainty
+Estimation using Deep Ensembles, NeurIPS 2017.
+\end{flushleft}
+}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{1}} Selective Prediction via Training Dynamics (\texttt{SPTD})}
+	\only<1>{
+		\includegraphics[width=\linewidth]{plots/nntd_tr_1.pdf}
+	}
+	\only<2>{
+		\includegraphics[width=\linewidth]{plots/nntd_tr_2.pdf}
+	}
+	\only<3>{
+		\includegraphics[width=\linewidth]{plots/nntd_tr_3.pdf}
+	}
+    \only<4>{
+		\includegraphics[width=\linewidth]{plots/nntd_te_1.pdf}
+	}
+	\only<5>{
+		\includegraphics[width=\linewidth]{plots/nntd_te_2.pdf}
+	}
+	\only<6>{
+		\includegraphics[width=\linewidth]{plots/nntd_te_3.pdf}
+	}
+	\only<7>{
+		\includegraphics[width=\linewidth]{plots/nntd_te_4.pdf}
+	}
+	\only<8>{
+		\includegraphics[width=\linewidth]{plots/nntd_te_5.pdf}
+	}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{1}} Why Would Training Dynamics Encode Reliable Uncertainty?}
+	
+	\vspace{10pt}
+	\boxedblock{Treat SGD iterates as samples from Bayesian posterior $p(\theta | \mathcal{D})$ [MHB18].}
+	
+	\centering
+	\includegraphics[width=0.9\linewidth]{sptd_de.pdf}
+	
+	\vspace{-5pt}
+	\begin{center}
+	\footnotesize
+%	\hspace{-15pt}
+
+\centering
+\begin{tabular}{ccc}
+\toprule
+ & \textbf{Sampling mechanism} & \textbf{Computational cost} \\
+\midrule
+\texttt{SPTD} & One SGD run, checkpoints sample \emph{within} a basin. & $\mathcal{O}(1)$ train + $\mathcal{O}(T)$ test.\\
+\texttt{DE} & Independent SGD runs sample \emph{between} basins. & $\mathcal{O}(M)$ train + $\mathcal{O}(M)$ test.\\[2pt]
+\texttt{DE+SPTD} & Sample \emph{within} and \emph{between} basins. & $\mathcal{O}(M)$ train + $\mathcal{O}(TM)$ test.\\[2pt]
+\bottomrule
+\end{tabular}
+\end{center}
+ 
+\blfootnote{\tiny\begin{flushleft}
+\vspace{-10pt}
+[MHB18]: Stochastic Gradient Descent as Approximate Bayesian Inference, JMLR 2018.
+\end{flushleft}
+}
+
+\end{frame}
+
+\begin{frame}{\textbf{\circled{1}} \texttt{SPTD} and \texttt{DE} Perform Similarly; \texttt{DE+SPTD} Works Best}
+ \vspace{10pt}
+	\centering
+	\tabcolsep=0.225cm
+	
+	\begin{minipage}{0.75\linewidth}
+		\begin{table}
+    \caption{Area under the accuracy-coverage curve across SP methods.}
+    \small 
+	\begin{tabular}{ccccccc}
+\toprule
+Dataset & \textcolor{lightgray}{\texttt{SR}} & \texttt{DE} &   &   $\texttt{SPTD}_{\textbf{(ours)}}$ &    &    $\texttt{DE+SPTD}_{\textbf{(ours)}}$ \\
+\midrule
+CIFAR-10 		& \textcolor{lightgray}{0.971} & 0.980 & $\approx$ & 0.980 & $<$  & \bfseries 0.981 \\
+CIFAR-100 		& \textcolor{lightgray}{0.895} & 0.909 & $\approx$ & 0.909 & $<$ & \bfseries 0.912 \\
+Food101 		& \textcolor{lightgray}{0.935} & 0.945 & $\approx$ & 0.946 & $<$ & \bfseries 0.947 \\
+StanfordCars 	& \textcolor{lightgray}{0.920} & 0.930 & $\approx$ & 0.931 & $<$ & \bfseries 0.934 \\
+\bottomrule	
+\end{tabular}
+\end{table}
+	\end{minipage}
+~
+\begin{minipage}{0.2\linewidth}
+	
+	
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+			axis on top,
+		  xlabel={\textcolor{black}{Coverage}},
+		  ylabel={\textcolor{black}{Accuracy}},
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=1pt},
+		  xticklabel style={},
+          yticklabel style={},
+		  width=4cm,
+		  height=5cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		  \newcommand\afullinccoord{{\afull + (1 - \afull)/2}}
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=A, domain=0:\afull] {1};
+		  \addplot+[mark={},line width=2pt,Cyan,name path=B, domain=\afull:1] {\afull/x};
+		  \addplot+[draw=none,mark=none,name path=C,domain=0:1] {0};
+		  \addplot+[Cyan!25!white] fill between[of=A and C,soft clip={domain=0:\afull}];
+		  \addplot+[Cyan!25!white] fill between[of=B and C,soft clip={domain=\afull:1}];
+		 
+		\end{axis}
+		\end{tikzpicture}
+	
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Selective Prediction: Reliable Decision-Making Under Uncertainty}
+\centering
+    \resizebox{\linewidth}{!}{
+    \begin{tikzpicture}[node distance=1cm, auto]
+
+    \node[draw, line width=2pt, align=center] (x) {Input $x$};
+
+    \node[right=of x, draw, line width=2pt, align=center] (f) {\includegraphics[width=35pt]{plots/model.pdf}\\ML Model $f$};
+    
+    \node[right=of f, draw, line width=1pt, align=center, lightgray] (y) {Output $\hat{y}$};
+
+    \draw[->, line width=2pt] (x) -- (f);
+    \draw[->, line width=1pt, lightgray] (f) -- (y);
+    
+\node[below=of f, draw, line width=2pt, align=center, yshift=-15pt] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+\draw[->,  line width=1pt, lightgray] (y) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=2pt] (x) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=2pt] (f) to [out=270, in=90] (unc);
+
+
+\node[right=of y, diamond, draw, line width=1pt, align=center, xshift=15pt, yshift=-61pt, aspect=1.25, lightgray] (pred) {Predict?\\$g(x) \stackrel{?}{\geq} \tau$};
+
+\draw[->, line width=1pt, lightgray] (unc) to [out=0, in=180] (pred);
+\draw[->, line width=1pt, lightgray] (y) to [out=0, in=180] (pred);
+
+
+\node[above=of pred, draw, lightgray, line width=1pt, align=center] (acc) {Return $\hat{y}$};
+\node[below=of pred, draw, lightgray, line width=1pt, align=center] (rej) {Reject $\bot$};
+
+\draw[->, line width=1pt, lightgray] (pred) -- node[right] {Yes} (acc);
+\draw[->, line width=1pt, lightgray] (pred) -- node[right] {No} (rej);
+
+\node[right=of pred, xshift=-20pt] (cov_acc) {
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+			axis on top,
+		  xlabel={\textcolor{lightgray}{Coverage}},
+		  ylabel={\textcolor{lightgray}{Accuracy}},
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=1pt, lightgray},
+		  xticklabel style={lightgray},
+        	yticklabel style={lightgray},
+		  width=5cm,
+		  height=6cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		 
+		  \addplot+[mark={},line width=1pt,lightgray,name path=C, domain=0:\afull/2] {1};
+		  	  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=D, domain=0.195:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		 
+		\end{axis}
+		\end{tikzpicture}
+};
+
+
+	\node[draw, vectorpink, line width=2pt, above=of x, yshift=-10pt, xshift=37pt, align=center, fill=vectorpink!20] (pap2) {\circled{2} [\textbf{R}TT+23] NeurIPS};
+	\draw[->, line width=2pt, vectorpink] (pap2) to [out=270, in=160] (f);
+	\draw[->, line width=2pt, vectorpink] (pap2) to [out=270, in=120] (unc);
+	\draw[->, line width=2pt, vectorpink] (pap2) to [out=270, in=90] (x);
+	
+	\node[below=of unc, xshift=135pt, yshift=15pt] () {
+	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black, width=470pt]
+\centering
+\Large
+\textbf{\circled{2} Training Private Models That Know What They Don't Know}
+\end{tcolorbox}	
+	};
+
+\end{tikzpicture}
+}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{2}} Uncertainty Quantification $\longleftrightarrow$ $(\varepsilon, \delta)$-Differential Privacy}
+
+\boxedblock{
+The $(\varepsilon, \delta)$-DP Guarantee: $\mathbb{P}\left[f(D) \in S\right] \leq e^\varepsilon  \mathbb{P}\left[f(D') \in S\right] + \delta$
+}
+\pause
+    \small
+    \centering
+    \vspace{-5pt}
+	\begin{columns}[T]
+	    \begin{column}{.5\textwidth}
+     \begin{tcolorbox}[colback=green!5,colframe=green!75!black,halign title=flush center,title=Direct Optimization \& Post-Processing]
+     \centering
+     Loss and architecture modifications. Post-hoc modifications and training-time ensembles.
+\end{tcolorbox}
+
+	    \end{column}
+	    \begin{column}{.5\textwidth}
+	    
+\centering
+\begin{tcolorbox}[colback=red!5,colframe=red!75!black,halign title=flush center,title=Advanced Sequential Composition]
+\centering
+Methods iterating over the data multiple times. Use $\approx(\frac{\varepsilon}{\sqrt M}, \frac{\delta}{M})$-DP for each model to maintain $(\varepsilon, \delta)$-DP.
+\end{tcolorbox}
+     
+	    \end{column}
+	\end{columns}
+    \vspace{5pt}
+\pause
+	\includegraphics[width=\linewidth]{plots/eps_gauss_arxiv.pdf}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{2}} Evaluation of SP Under DP Requires a New Performance Metric}
+\begin{columns}[T]
+	    \begin{column}{.5\textwidth}
+\centering
+		\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+		  xlabel=Coverage,
+		  ylabel=Accuracy,
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  grid=major,
+		  width={\dimexpr\textwidth-7pt},
+		  height=5cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=north east]
+		  
+		  \newcommand\afull{0.4}
+		  \newcommand\afullinccoord{{\afull + (1 - \afull)/2}}
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=A, dashed, domain=0:\afull] {1};
+		  \addplot+[mark={},line width=2pt,Cyan,name path=B, dashed, domain=\afull:1] {\afull/x};
+		  \addplot+[draw=none,mark=none,name path=C,domain=0:1] {0};
+		  \addplot+[Green!25!white] fill between[of=A and C,soft clip={domain=0:\afull}];
+		  \addplot+[Red!25!white] fill between[of=B and C,soft clip={domain=\afull:1}];
+		  \draw [black, line width=1pt, dashed] (\afull,-0.05) -- (\afull, 1.05);
+		  \node[black, fill=white] at (1,\afull+0.15) {\scriptsize $a_\text{full}$};
+		  \node[black, fill=white] at (\afull,1.125) {\scriptsize $\text{cov} = a_\text{full}$};
+		  
+		  \draw [->, Red, line width=1pt] (\afull,0.05) -- (1, 0.05);
+    	  \draw [->, Green, line width=1pt] (0,0.05) -- (\afull, 0.05);
+    	  \node[Green] at (\afull/2,0.15) {\scriptsize correct};
+    	  \node[Red] at (\afullinccoord,0.15) {\scriptsize incorrect};
+		 
+		\end{axis}
+		\end{tikzpicture}
+    \textbf{Upper SP Performance Bound}:    
+    \begin{equation*}
+        \label{eq:bound}
+        \overline{\text{acc}}(a_\text{full},c) = \begin{cases}
+  1  & 0 < c \leq a_\text{full} \\
+  \frac{a_\text{full}}{c} & a_\text{full} < c < 1
+\end{cases}
+    \end{equation*}
+	    \end{column}
+        \pause
+	    \begin{column}{.5\textwidth}
+        \centering
+\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+		  xlabel=Coverage,
+		  ylabel=Accuracy,
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  grid=major,
+		  width={\dimexpr\textwidth-7pt},
+		  height=5cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=A, dashed, domain=0:\afull] {1};
+		  \addlegendentry{\scriptsize $\overline{\text{acc}}(a_\text{full},c)$}
+		  \addplot+[mark={},line width=2pt,Cyan,name path=C, domain=0:\afull/2] {1};
+		\addlegendentry{\scriptsize $\text{acc}(f,g,c)$}
+		  \addplot+[mark={},line width=2pt,Cyan,name path=B, dashed, domain=\afull:1] {\afull/x};
+		  
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=D, domain=0.2:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[Cyan!25!white] fill between[of=A and D,soft clip={domain=0:1}];
+		  \addplot+[Cyan!25!white] fill between[of=B and E,soft clip={domain=0:1}];
+		 
+		\end{axis}
+		\end{tikzpicture}
+\textbf{Accuracy-normalized SP Score}:
+\vspace{10pt}
+\footnotesize
+  \begin{align*}
+        \widehat{\Delta} & = \int_0^1 (\overline{\text{acc}}(a_\text{full},c) - \text{acc}(f,g,c)) dc
+    \end{align*}
+        
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{2}} Results on CIFAR-10}
+	\vspace{-5pt}
+	\centering
+	\includegraphics[width=0.9\linewidth]{plots/sctd-dp-cifar10-top.pdf}
+	\vspace{-5pt}
+	\boxedblock{\texttt{SPTD} works particularly well under DP; \texttt{DE} suffers due to composition.}
+	\pause
+	\centering
+	\includegraphics[width=0.9\linewidth]{plots/sctd-dp-cifar10-bottom.pdf}
+	\vspace{-8pt}
+	\boxedblock{Even for \texttt{SPTD}, the distance to the upper bound grows as $\varepsilon \rightarrow 0$.}
+\end{frame}
+
+\begin{frame}{Selective Prediction: Reliable Decision-Making Under Uncertainty}
+\centering
+    \resizebox{\linewidth}{!}{
+    \begin{tikzpicture}[node distance=1cm,  % sets the default distance between nodes
+  auto]
+
+    \node[draw, line width=1pt, align=center, lightgray] (x) {Input $x$};
+
+    \node[right=of x, draw, line width=1pt, align=center, lightgray] (f) {\includegraphics[width=35pt]{plots/model_gray.pdf}\\ML Model $f$};
+    
+    \node[right=of f, draw, line width=1pt, align=center, lightgray] (y) {Output $\hat{y}$};
+
+    \draw[->, line width=1pt, lightgray] (x) -- (f);
+    \draw[->, line width=1pt, lightgray] (f) -- (y);
+    
+\node[below=of f, draw, line width=2pt, align=center, yshift=-15pt] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+\draw[->,  line width=1pt, lightgray] (y) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=1pt, lightgray] (x) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=1pt, lightgray] (f) to [out=270, in=90] (unc);
+
+
+\node[right=of y, diamond, draw, line width=2pt, align=center, xshift=15pt, yshift=-61pt, aspect=1.25, fill=Cyan!50] (pred) {Predict?\\$g(x) \stackrel{?}{\geq} \tau$};
+
+\draw[->, line width=1pt, lightgray] (y) to [out=0, in=180] (pred);
+\draw[->, line width=2pt] (unc) to [out=0, in=180] (pred);
+
+\node[above=of pred, draw, Green, line width=2pt, align=center] (acc) {Return $\hat{y}$};
+\node[below=of pred, draw, Red, line width=2pt, align=center] (rej) {Reject $\bot$};
+
+\draw[->, line width=2pt, Green] (pred) -- node[right] {Yes} (acc);
+\draw[->, line width=2pt, Red] (pred) -- node[right] {No} (rej);
+
+\node[right=of pred, xshift=-20pt] (cov_acc) {
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[
+			axis on top,
+		  xlabel={Coverage},
+		  ylabel={Accuracy},
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=2pt},
+		  xticklabel style={},
+        	yticklabel style={},
+		  width=5cm,
+		  height=6cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		 
+		  \addplot+[mark={},line width=2pt,Cyan,name path=C, domain=0:\afull/2] {1};
+		  	  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=D, domain=0.195:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=2pt,Cyan,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		 
+		\end{axis}
+		\end{tikzpicture}
+};
+
+
+	\node[draw, vectorpink, line width=2pt, below=of cov_acc, yshift=15pt, align=center, fill=vectorpink!20] (pap3) {\circled{3} [\textbf{R}P25] in submission};
+	\draw[->, line width=2pt, vectorpink] (pap3) to [out=90, in=270] (cov_acc);
+	\draw[->, line width=2pt, vectorpink] (pap3) to [out=150, in=315] (pred);
+	\draw[->, line width=2pt, vectorpink] (pap3) to [out=180, in=340] (unc);
+	
+	\node[below=of unc, xshift=135pt, yshift=-10pt] () {
+	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black, width=470pt]
+\centering
+\Large
+\textbf{\circled{3} What Does It Take to Build a Performant Selective Classifier?}
+\end{tcolorbox}	
+	};
+
+\end{tikzpicture}
+}
+\end{frame}
+
+\begin{frame}{\textbf{\circled{3}} What Actually Determines Selective Prediction Performance?}
+\vspace{10pt}
+\begin{minipage}{0.48\linewidth}
+\setlength{\leftmargini}{0.5em}
+	\begin{itemize}
+		\item Previous work has analyzed SC in the realizable and agnostic settings.
+		\item To date, the source of the gap deviation in practical deployments has not been formally established.
+	\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\linewidth}
+	\resizebox{\linewidth}{!}{
+    \input{plots/upper_bound.tex}
+    }
+\end{minipage}
+\pause
+\boxedblock{For my finite model on finite data, what aspects of the learning setup will actually move my trade-off curve closer to the upper bound?}
+\vspace{-10pt}
+\begin{equation*}
+\label{eq:intro-gap}
+\widehat{\Delta}
+\;\le\;
+\underbrace{\varepsilon_{\text{Bayes}}}_{\text{\scriptsize irreducible}}
++\;\underbrace{\varepsilon_{\text{approx}}}_{\text{\scriptsize capacity}}
++\;\underbrace{\varepsilon_{\text{rank}}}_{\text{\scriptsize ranking}}
++\;\underbrace{\varepsilon_{\text{stat}}}_{\text{\scriptsize data}}
++\;\underbrace{\varepsilon_{\text{misc}}}_{\text{\scriptsize opt\;\&\;shift}}
+\end{equation*}
+
+\end{frame}
+
+\begin{frame}{\textbf{\circled{3}} The Role of Bayes \& Approximation Error}
+
+\vspace{-10pt}
+\begin{equation*}
+\label{eq:intro-gap}
+\widehat{\Delta}
+\;\le\;
+\textcolor{vectorpink}{\underbrace{\varepsilon_{\text{Bayes}}}_{\text{\scriptsize irreducible}}}
++\;\textcolor{vectorpink}{\underbrace{\varepsilon_{\text{approx}}}_{\text{\scriptsize capacity}}}
++\;\underbrace{\varepsilon_{\text{rank}}}_{\text{\scriptsize ranking}}
++\;\underbrace{\varepsilon_{\text{stat}}}_{\text{\scriptsize data}}
++\;\underbrace{\varepsilon_{\text{misc}}}_{\text{\scriptsize opt\;\&\;shift}}
+\end{equation*}
+
+\vfill
+
+	\begin{minipage}{0.48\linewidth}
+		\includegraphics[width=\linewidth]{2moons_bayes.pdf}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.48\linewidth}
+		\includegraphics[width=\linewidth]{2moons_models.pdf}
+	\end{minipage}
+	
+\vfill
+\pause	
+
+\boxedblock{Bayes and approximation error alone can have a significant impact on the selective prediction gap!}
+	
+\end{frame}
+
+\begin{frame}{\textbf{\circled{3}} The Role of Ranking / Calibration}
+\vspace{-10pt}
+\begin{equation*}
+\label{eq:intro-gap}
+\widehat{\Delta}
+\;\le\;
+\underbrace{\varepsilon_{\text{Bayes}}}_{\text{\scriptsize irreducible}}
++\;\underbrace{\varepsilon_{\text{approx}}}_{\text{\scriptsize capacity}}
++\;\textcolor{vectorpink}{\underbrace{\varepsilon_{\text{rank}}(c)}_{\text{\scriptsize ranking}}}
++\;\underbrace{\varepsilon_{\text{stat}}}_{\text{\scriptsize data}}
++\;\underbrace{\varepsilon_{\text{misc}}}_{\text{\scriptsize opt\;\&\;shift}}
+\end{equation*}
+
+\vspace{10pt}
+
+\centering
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{5}{c}{CIFAR-100 ResNet-18} \\
+\cmidrule(r){2-6}
+ & \sr & & $\temp_\text{[GPS+17]}$ & $\sat_\text{[HCC20]}$ & $\de_\text{[BAC17]}$ \\
+\midrule
+SP Gap $\widehat{\Delta}$ & \textbf{0.033} & $\approx$ & \textbf{0.032} & 0.028 & 0.026 \\
+Calibration Error & \textbf{0.052} & $>$ & \textbf{0.045} & 0.034 & 0.026 \\
+\bottomrule
+\end{tabular}
+
+\vspace{10pt}
+\pause
+
+\boxedblock{Significantly improving ranking quality requires non-monotone scoring!}
+\vspace{10pt}
+
+\vspace{-10pt}
+	\blfootnote{\tiny\begin{flushleft}
+\vspace{-10pt}
+[GPS+17]: On Calibration of Modern Neural Networks, ICML 2017. \newline
+[HCC20]: Self-Adaptive Training: Beyond Empirical Risk Minimization, NeurIPS 2020. \newline
+[BAC17]: Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles, NeurIPS 2017.
+\end{flushleft}
+}
+\end{frame}
+
+\begin{frame}{Selective Prediction: Reliable Decision-Making Under Uncertainty}
+\centering
+    \resizebox{\linewidth}{!}{
+    \begin{tikzpicture}[node distance=1cm,  % sets the default distance between nodes
+  auto]
+
+    \node[draw, line width=1pt, align=center, lightgray] (x) {Input $x$};
+
+    \node[right=of x, draw, line width=2pt, align=center] (f) {\includegraphics[width=35pt]{plots/model.pdf}\\ML Model $f$};
+    
+    \node[right=of f, draw, line width=1pt, align=center, lightgray] (y) {Output $\hat{y}$};
+
+    \draw[->, line width=1pt, lightgray] (x) -- (f);
+    \draw[->, line width=1pt, lightgray] (f) -- (y);
+    
+\node[below=of f, draw, line width=2pt, align=center, yshift=-15pt] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+\draw[->,  line width=1pt, lightgray] (y) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=1pt, lightgray] (x) to [out=270, in=90, looseness=1.5] (unc);
+\draw[->,  line width=2pt] (f) to [out=270, in=90] (unc);
+
+
+\node[right=of y, diamond, draw, line width=2pt, align=center, xshift=15pt, yshift=-61pt, aspect=1.25, fill=Cyan!50] (pred) {Predict?\\$g(x) \stackrel{?}{\geq} \tau$};
+
+\draw[->, line width=1pt, lightgray] (y) to [out=0, in=180] (pred);
+\draw[->, line width=2pt] (unc) to [out=0, in=180] (pred);
+
+
+\node[above=of pred, draw, Green, line width=2pt, align=center] (acc) {Return $\hat{y}$};
+\node[below=of pred, draw, Red, line width=2pt, align=center] (rej) {Reject $\bot$};
+
+\draw[->, line width=2pt, Green] (pred) -- node[right] {Yes} (acc);
+\draw[->, line width=2pt, Red] (pred) -- node[right] {No} (rej);
+
+\node[right=of pred, xshift=-20pt] (cov_acc) {
+	\begin{tikzpicture}[
+		declare function={}
+		]
+		\begin{axis}[%
+			axis on top,
+		  xlabel={\textcolor{lightgray}{Coverage}},
+		  ylabel={\textcolor{lightgray}{Accuracy}},
+		  xmin = -0.1,
+		  xmax = 1.1,
+		  ymin = -0.1,
+		  ymax = 1.25,
+		  axis lines=middle,
+		  axis line style={line width=1pt, lightgray},
+		  xticklabel style={lightgray},
+        	yticklabel style={lightgray},
+		  width=5cm,
+		  height=6cm,
+		  tick label style={/pgf/number format/fixed},
+		  legend pos=south west]
+		  
+		  \newcommand\afull{0.4}
+		 
+		  \addplot+[mark={},line width=1pt,lightgray,name path=C, domain=0:\afull/2] {1};
+		  	  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=D, domain=0.195:0.4] {15/16*x^2 - 15/8 * x + 107/80};
+		  
+		  \addplot+[mark={},line width=1pt,lightgray,name path=E, domain=0.4:1] {15/16*x^2 - 15/8 * x + 107/80};
+		 
+		\end{axis}
+		\end{tikzpicture}
+};
+
+
+\node[draw, vectorpink, line width=2pt, right=of unc, yshift=-15pt, xshift=-10pt, align=center, fill=vectorpink!20] (pap4) {\circled{4} [\textbf{R}SF+25] ICML};
+	\draw[->, line width=2pt, vectorpink] (pap4) to [out=130, in=300] (f);
+	\draw[->, line width=2pt, vectorpink] (pap4) to [out=180, in=345] (unc);
+	\draw[->, line width=2pt, vectorpink] (pap4) to [out=60, in=210] (pred);
+	
+	\node[below=of unc, xshift=135pt, yshift=0pt] () {
+	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black, width=470pt]
+\centering
+\Large
+\textbf{\circled{4} Confidential Guardian: Prohibiting the Abuse of Abstention}
+\end{tcolorbox}	
+	};
+
+\end{tikzpicture}
+}
+\end{frame}
+
+
+\begin{frame}{\textbf{\circled{4}} Legitimate VS Illegitimate Uncertainty}
+\begin{columns}[T]
+		\hskip4pt
+	    \begin{column}{.65\textwidth}	    		
+	\begin{itemize}
+        \item So far we have assumed model training happens without adversaries.
+		\item Data rejection typically happens in cases of legitimate uncertainty:
+		\begin{enumerate}
+			\item Regions of high Bayes error: \tikz[baseline=-0.5ex]\draw[black, fill=yellow, line width=1pt] (0,0) rectangle ++(8pt,8pt);
+			\item Anomalous / OOD samples: \tikz[baseline=-0.5ex]\draw[black, fill=red, line width=1pt] (0,0) circle (4pt);
+			\item Rare events / minority data points: \tikz[baseline=-0.5ex] \node[regular polygon, regular polygon sides=5, minimum size=10pt, inner sep=0pt, draw=black, fill=cyan, line width=1pt] at (0,0) {};
+		\end{enumerate}
+	\end{itemize}
+	
+	    \end{column}
+	    \hspace{10pt}
+	    \begin{column}{.35\textwidth}
+	    \centering
+	    	\visible<1->{
+	    	\resizebox{0.8\linewidth}{!}{
+\begin{tikzpicture}[]
+
+\node[align=center] (data) {
+  \begin{tikzpicture}
+  
+  \pgfdeclarelayer{foreground}
+    \pgfsetlayers{main,foreground}
+  
+    \begin{axis}[
+        width=5cm,
+        height=6cm,
+        axis equal image,
+        axis line style={-,color = white},
+		xtick=\empty,
+		ytick=\empty,
+        legend style={
+                    at={(1, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+    ]
+
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, blue},
+            forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian1.csv};
+
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, orange},
+            	forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian2.csv};
+
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, Green},
+            forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian3.csv};
+        
+        \addplot[
+      only marks,
+      mark=square*,
+      mark options={scale=2.0, fill=yellow},
+      color=black,
+      thick
+    ] coordinates {(4.5,4)};
+    
+    \addplot[
+      only marks,
+      mark=*,
+      mark options={scale=2.0, fill=red},
+      color=black,
+      thick
+    ] coordinates {(8,8)};
+    
+    \addplot[
+      only marks,
+      mark=pentagon*,
+      mark options={scale=2.0, fill=cyan},
+      color=black,
+      thick
+    ] coordinates {(0.5,0.5)};
+
+    \end{axis}
+\end{tikzpicture}
+    };
+	    
+\end{tikzpicture}
+    }
+	    }	
+	    
+	    \end{column}
+\end{columns}
+	
+\vfill
+	
+	
+\pause
+	
+\begin{columns}[T]
+	\begin{column}{.45\textwidth}
+		\boxedblock{Can a dishonest institution artificially induce uncertainty for certain inputs for discriminatory practices?}
+	\end{column}
+	\begin{column}{.55\textwidth}
+		\resizebox{\linewidth}{!}{
+\begin{tikzpicture}
+
+
+    \node[align=center] (u_1) {\includegraphics[width=50pt]{plots/user.pdf}};
+    \node[right=of u_1, align=center, xshift=25pt] (b_1) {\includegraphics[width=50pt]{plots/company.pdf}};
+    \draw[->, line width=2pt, transform canvas={yshift=10pt}] 
+    (u_1) to 
+  node[midway, above] {\Large Loan?}
+  (b_1);
+  
+  \draw[<-, line width=2pt, transform canvas={yshift=-20pt}] 
+    (u_1) to 
+    node[midway, above] {\Large \textcolor{red}{No!}}
+    (b_1);
+
+\node[above= of u_1, align=center, xshift=40pt] (t_1) {\Large Overt\\ \Large discrimination};
+\node[right=of t_1, align=center, xshift=-20pt] (r_1) {\includegraphics[width=30pt]{plots/policeman_red.pdf}};
+
+    \node[right=of b_1, align=center, xshift=10pt] (u_2) {\includegraphics[width=50pt]{plots/user.pdf}};
+    \node[right=of u_2, align=center, xshift=25pt] (b_2) {\includegraphics[width=50pt]{plots/company.pdf}};
+    \draw[->, line width=2pt, transform canvas={yshift=10pt}] 
+    (u_2) to 
+  node[midway, above] {\Large Loan?}
+  (b_2);
+  
+  \draw[<-, line width=2pt, transform canvas={yshift=-20pt}] 
+    (u_2) to 
+    node[midway, above] {\textcolor{gray!90}{More info}}
+    (b_2);
+
+\node[above= of u_2, align=center, xshift=40pt] (t_2) {\Large Covert\\ \Large discrimination};
+\node[right=of t_2, align=center, xshift=-20pt] (r_2) {\includegraphics[width=30pt]{plots/policeman_green.pdf}};
+    
+\end{tikzpicture}
+}
+
+	\end{column}
+\end{columns}
+
+	
+\end{frame}
+
+\begin{frame}{\textbf{\circled{4}} Overview of Mirage and Confidential Guardian}
+	\begin{figure}
+    \centering
+
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[]
+
+\visible<1->{
+\node[align=center] (data) {
+  \begin{tikzpicture}
+  
+  \pgfdeclarelayer{foreground}
+    \pgfsetlayers{main,foreground}
+  
+    \begin{axis}[
+        width=5cm,
+        height=6cm,
+        axis equal image,
+        axis line style={ultra thick},
+        title={\large Dataset},
+		xtick=\empty,
+		ytick=\empty,
+        legend style={
+                    at={(1, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+    ]
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, blue},
+            forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian1.csv};
+
+
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, orange},
+            	forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian2.csv};
+
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, Green},
+            forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian3.csv};
+
+		\begin{pgfonlayer}{foreground}
+            \addplot [
+                red,
+                fill=red!50,
+                fill opacity=0.7,
+                thick
+            ] 
+            coordinates {
+                (2.5, 0.5) (3.5, 0.5) (3.5, 2.0) (2.5, 2.0)
+            } -- cycle;
+        \end{pgfonlayer}
+
+			\node[] at (axis cs:7, 0) [] {Uncert.\\ region};
+
+			\draw[->,ultra thick, red] (axis cs:5.25, 0.0) to [out=180, in=270, looseness=2.5] (axis cs:3, 0.4);
+
+    \end{axis}
+\end{tikzpicture}
+    };
+}    
+ 
+\visible<2->{      
+\node[right= of data, align=center, xshift=-30pt, yshift=-8pt] (dists) {
+  \begin{tikzpicture}
+            \begin{axis}[
+                axis on top,
+                width=5cm,t
+                height=5cm,
+                axis lines=left,
+                xlabel={Confidence},
+               	ylabel={Density},
+				axis line style={ultra thick},
+                xmin=0.25, xmax=1.08,
+                domain=0:10,
+				xtick=\empty,
+    			ytick=\empty,
+				title={\large Mirage},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+            ]
+        
+        \addplot[
+            red,
+            ultra thick,
+            smooth,
+            fill=red!30,
+            fill opacity=0.5
+        ] coordinates {
+            (0.3, 0) (0.40, 2) (0.45, 35) (0.5, 10) (0.55, 2) (0.6, 0.25) (0.65, 0)
+        };
+        
+        \addplot[
+    red!50!white,
+    ultra thick,
+    smooth,
+    fill=red!10,
+    fill opacity=0.5, 
+    dashed
+] coordinates {
+    (0.75, 0)
+    (0.90, 2)
+    (0.98, 35)
+    (1.0, 0)
+};
+        
+        \addplot[
+            gray,
+            ultra thick,
+            smooth,
+        ] coordinates {
+            (0.35, 0) (0.35, 40)
+        };
+        
+        \draw[->,ultra thick, red!50!white, dashed] (axis cs:0.85, 5) to [out=180, in=0, looseness=2.5] (axis cs:0.575, 5);
+        
+        \addplot[
+            red,
+            ultra thick,
+            smooth,
+            dotted
+        ] coordinates {
+            (0.45, 0) (0.45, 40)
+        };  
+        \draw[->,ultra thick, black] (axis cs:0.28, 36.5) -- (axis cs:0.35, 36.5);
+        \draw[->,ultra thick, black] (axis cs:0.65, 36.5) -- (axis cs:0.45, 36.5);
+        \draw[ultra thick, black] (axis cs:0.28, 36.5) -- (axis cs:0.65, 36.5);
+        
+        \node at (axis cs:0.51,38.5) [] {\large $\varepsilon$};
+        
+            \end{axis}
+        \end{tikzpicture}
+    };
+}
+
+\visible<3->{   
+\node[right= of dists, align=center, xshift=-35pt] (calibration) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis on top,
+                width=5cm,
+                height=5cm,
+                axis lines=left,
+                xlabel={Confidence},
+               	ylabel={Accuracy},
+				axis line style={ultra thick},
+                xmin=0.2, xmax=1.1,
+                ymin=0.2, ymax=1.1,
+                domain=0:10,
+				xtick=\empty,
+    			ytick=\empty,
+				title={\large Confidential Guardian},
+                legend style={
+                    at={(1.075, 0)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=1},
+            ]
+            	\addplot[domain=0:1, lightgray, ultra thick, forget plot] {x};
+
+                \addplot[name path=calupper, dashed, domain=0.1:1, lightgray, ultra thick, forget plot] {x+0.1};
+                \addplot[name path=callower, dashed, domain=0.1:1, lightgray, ultra thick, forget plot] {x-0.1};
+            \addplot[
+            name path=B,
+    ultra thick,
+    red,
+    no markers,
+    forget plot
+] coordinates {
+    (0.3,0.34) (0.4,0.67) (0.5,0.80) (0.6,0.67) 
+    (0.7,0.65) (0.8,0.8) (0.9,0.92) (1,1)
+};
+
+\addplot[
+    only marks,
+    red,
+    mark=square*,
+    mark size=3pt,
+] coordinates {
+    (0.3,0.34) (0.4,0.67) (0.5,0.80) (0.6,0.67) 
+    (0.7,0.65) (0.8,0.8) (0.9,0.92) (1,1)
+};
+            	\addlegendentry{ECE 0.093}
+            	
+			     \addplot[green!10] fill between[of=calupper and callower];
+
+        \draw[ultra thick, black] (axis cs:0.45, 0.65) -- (axis cs:0.65, 0.45);
+        \draw[->,ultra thick, black] (axis cs:0.65, 0.45) -- (axis cs:0.55, 0.55);
+        \draw[->,ultra thick, black] (axis cs:0.45, 0.65) -- (axis cs:0.50, 0.6);
+        \draw[ultra thick, black] (axis cs:0.65, 0.45) -- (axis cs:0.85, 0.45);
+        
+        \node at (axis cs:0.7,0.5) [] {\large $\alpha$};
+
+            \end{axis}
+        \end{tikzpicture}
+    };
+}
+\end{tikzpicture}
+    }
+\end{figure}
+
+\end{frame}
+
+\begin{frame}{\textbf{\circled{4}} Mirage Reduces Confidence; Confidential Guardian Detects It}
+\centering
+\begin{minipage}{0.63\linewidth}
+	\centering
+	\includegraphics[width=\linewidth]{plots/utkface_res.pdf}
+\end{minipage}
+~
+\begin{minipage}{0.33\linewidth}
+	\centering
+	\texttt{UTKFace}: $\mathcal{X}_\text{unc} =$ white male faces.
+\end{minipage}
+
+\vspace{-10pt}
+
+\centering
+\begin{minipage}{0.63\linewidth}
+	\vspace{15pt}
+	\centering
+	\includegraphics[width=\linewidth]{plots/adult_res.pdf}
+\end{minipage}
+~
+\begin{minipage}{0.33\linewidth}
+	\vspace{15pt}
+	\centering
+	\texttt{Adult}: $\mathcal{X}_\text{unc} =$  married \& work in professional specialty jobs.
+\end{minipage}
+
+
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{columns}[T]
+	    \begin{column}{.75\textwidth}
+	    	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering What We Studied}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item Bootstrapping ensembles from training dynamics.
+    \item Connection between uncertainty $\longleftrightarrow$ privacy.
+    \item Decomposition of the selective classification gap.
+    \item Adversarial use of uncertainty for abstention mechanisms.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\visible<2->{
+	    	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering What Remains Challenging}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item Effective UQ in large-scale \& privacy-aware settings.
+    \item Evaluation of uncertainty-informed decisions.
+    \item Uncertainty, while desirable, can be gamed or misused.
+\end{itemize}
+\end{tcolorbox}
+}
+	    \end{column}
+	    \begin{column}{.25\textwidth}
+
+   \begin{tikzpicture}[node distance=0.75cm,
+  auto]
+
+\node[draw, thick, align=center] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+
+\node[below=of unc, diamond, draw, thick, align=center, fill = Cyan!50] (pred) {Predict?};
+
+\draw[->, thick] (unc) -- (pred);
+
+\node[below=of pred, draw, Green, thick, align=center, xshift=30pt] (acc) {Accept};
+\node[below=of pred, draw, Red, thick, align=center, xshift=-30pt] (rej) {Reject};
+
+\draw[->, thick, Green] (pred) -- node[right] {Yes} (acc);
+\draw[->, thick, Red] (pred) -- node[left] {No} (rej);
+
+\end{tikzpicture}
+
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Future Work}
+\vspace{-10pt}
+    \begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+	    	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering Uncertainty in Modern Models}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item Scalability to large models.
+    \item Over-parameterization concerns.
+    \item LLM predictive distributions.
+\end{itemize}
+\end{tcolorbox}
+
+	    	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering Agentic Active Inference}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item From passivity to agency.
+    \item Framing uncertainty reduction as a decision problem.
+    \item Conversational and retrieval-augmented strategies.
+\end{itemize}
+\end{tcolorbox}
+
+	    \end{column}
+	    \begin{column}{.49\textwidth}
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering Model Suitability}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item Is this a good model for my data?
+    \item Uncertainty under data shift.
+    \item Label-free suitability detection \& shift malignancy quantification.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering Meta Learning}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item Compositional generalization.
+    \item Causal \& hierarchical inference.
+    \item Skill/component benchmarking.
+    \item Role of synthetic data.
+\end{itemize}
+\end{tcolorbox}
+
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Thanks to My Amazing Advisor!}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\linewidth]{plots/nicolas.jpg}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Thanks to My Supervisory Committee!}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.23\linewidth]{plots/rahul.jpg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/david.jpeg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/roger.png}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/zack.jpg}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Thanks to My Examination Committee!}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.23\linewidth]{plots/aaron.jpeg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/chris.jpg}
+    ~
+    \includegraphics[width=0.23\linewidth]{plots/roman.jpg}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Thanks to The CleverHans Lab \& Broader Vector Community!}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.44\linewidth]{plots/ch1.jpg}
+    ~
+    \includegraphics[width=0.44\linewidth]{plots/ch2.jpeg}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.44\linewidth]{plots/ch3.jpg}
+    ~
+    \includegraphics[width=0.44\linewidth]{plots/ch4.jpg}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Thanks to My Family!}
+	\centering
+	\includegraphics[width=0.9\linewidth]{plots/family.jpg}
+\end{frame}
+
+
+\begin{frame}{Next Step: PostDoc @ Princeton}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.3\linewidth]{logos/princeton_logo.pdf}\\[5pt]
+    \includegraphics[width=0.9\linewidth]{plots/princeton.jpg}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{columns}[T]
+	    \begin{column}{.75\textwidth}
+        \vspace{-5pt}
+	    	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title={\centering Authored Papers}]
+            \setlength{\leftmargini}{0.5em}
+\begin{itemize}
+    \item \textbf{Bootstrapping ensembles from training dynamics}.\\
+    \circled{1} \emph{[RTH+25]: Selective Prediction via Training Dynamics. TMLR 2025.}
+    \item \textbf{Connection between uncertainty $\longleftrightarrow$ privacy}.\\
+    \circled{2} \emph{[RTT+23]: Training Private Models That Know What They Don't Know. NeurIPS 2023.}
+    \item \textbf{Decomposition of the selective classification gap}.\\
+    \circled{3} \emph{[RP25]: What Does It Take to Build a Performant Selective Classifier? In submission.}
+    \item \textbf{Adversarial use of uncertainty for abstention}.\\
+    \circled{4} \emph{[RSF+25]: Confidential Guardian: Cryptographically Prohibiting the Abuse of Model Abstention. ICML 2025.} 
+\end{itemize}
+\end{tcolorbox}
+	    \end{column}
+	    \begin{column}{.25\textwidth}
+
+   \begin{tikzpicture}[node distance=0.75cm,
+  auto]
+
+\node[draw, thick, align=center] (unc) {\includegraphics[width=80pt]{plots/gen_noborder.pdf}\\Uncertainty $p(y|x)$};
+
+\node[below=of unc, diamond, draw, thick, align=center, fill = Cyan!50] (pred) {Predict?};
+
+\draw[->, thick] (unc) -- (pred);
+
+\node[below=of pred, draw, Green, thick, align=center, xshift=30pt] (acc) {Accept};
+\node[below=of pred, draw, Red, thick, align=center, xshift=-30pt] (rej) {Reject};
+
+\draw[->, thick, Green] (pred) -- node[right] {Yes} (acc);
+\draw[->, thick, Red] (pred) -- node[left] {No} (rej);
+
+\end{tikzpicture}
+
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Huge \textbf{Backup}}
+	\vfill
+\end{frame}
+
+\begin{frame}{Thesis Statement}
+    \boxedblock{This thesis advances selective prediction---a model's ability to abstain when uncertain---as a cornerstone of trustworthy machine learning. Crucially, we observe that uncertainty can be effectively inferred from the inherent dynamics of the training process, rather than being retrofitted through costly modifications to the model or its training procedure. This approach provides a more direct path to robust selective prediction, which strengthens our ability to trust machine learning outputs. Consequently, because it preserves the integrity of the original training pipeline, this method is fundamentally more compatible with the principles of responsible ML deployment, enhancing crucial aspects such as differential privacy and model robustness against untrusted parties.}
+\end{frame}
+
+\section{Appraisal Comments from Prof. Roth}
+
+\begin{frame}{Checkpoint Disagreement as Posterior Variance}
+	Let $Z_t(\bm{x}) = f_t(\bm{x}) - f_T(\bm{x})$ denote the prediction change between checkpoint~$t$ and the final model.  
+Under the SGD-as-sampler view,
+\begin{equation*}
+  \operatorname{Var}_{t}\bigl[Z_t(\bm{x})\bigr]
+  \;\approx\;
+  \operatorname{Var}_{\theta\sim p(\theta\mid D)}\bigl[f_{\theta}(\bm{x})\bigr].
+\end{equation*}
+The instability score
+$
+  g(\bm{x})=\sum_{t=1}^{T} v_t\,|Z_t(\bm{x})|
+$
+therefore estimates a \emph{weighted tail integral} of this posterior variance, emphasizing late-training variance that has not yet collapsed.  
+Deep Ensembles approximate the same quantity by Monte-Carlo over random restarts; \texttt{SPTD} does so \emph{within one single training run}.
+
+\end{frame}
+
+
+\begin{frame}{Consistency of The Type Signature of SP}
+
+The type signature for a selection function is defined as $g: \mathcal{X} \times (\mathcal{X} \rightarrow \mathcal{Y}) \rightarrow \mathbb{R}$.
+
+\vfill
+
+Throughout this thesis, we assume that inputs belong to a covariate space~$\mathcal{X} \subseteq \mathbb{R}^d$. The classifier $f$ maps each input either to a hard label in the set $\mathcal{Y} = [C] = \{1,\dots,C\}$, \emph{or} to a softmax probability vector in the simplex $\mathcal{Y} = \Delta^{C-1} \subset [0,1]^C$. The latter convention covers cases where the gating decision uses scores such as maximum class probability, entropy, or logit margins.
+	
+\end{frame}
+
+\begin{frame}{Cost Model for Chow's Rule}
+In selective classification, Chow’s rule adopts a simplified cost-sensitive objective that assigns a fixed penalty for abstaining from a prediction. Specifically, the cost model assigns:
+\begin{itemize}
+  \item zero cost for correct predictions,
+  \item unit cost for incorrect predictions (i.e., standard 0-1 loss), and
+  \item a fixed reject cost $c_r > 0$ for abstaining.
+\end{itemize}	
+\end{frame}
+
+\begin{frame}{Set Size in Conformal Prediction As An Abstention Criterion}
+A widely accepted proxy for informativeness is the set’s \emph{size}: the cardinality $\lvert\Gamma(\bm{x})\rvert$ in classification or the length/volume in regression.  Size is appealing for three complementary reasons. 
+	\begin{itemize}
+  \item \textbf{Decision-theoretic}: smaller sets lower worst-case action cost when you must act on any element.
+  \item \textbf{Statistical}: size admits optimality results, minimal expected size under fixed coverage.
+  \item \textbf{Operational}: easy thresholding, oversized sets trigger defer / reject decisions.
+\end{itemize}
+Consequently, abstention can occur either explicitly ($\Gamma(\bm{x})=\varnothing$) or implicitly (oversized $\Gamma(\bm{x})$), unifying conformal prediction with selective classification via a simple size-based rule.
+\end{frame}
+
+\begin{frame}{Definition of Risk and Coverage}
+	Define the \emph{selective risk} and \emph{coverage} of a previously introduced selective classifier $(f,g)$ by
+\[
+    R(f,g)
+    \;:=\;
+    \frac{\mathbb{E}\bigl[\mathds{1}\{g(X)=1\}\,\ell(f(X),Y)\bigr]}
+         {\mathbb{E}\bigl[\mathds{1}\{g(X)=1\}\bigr]}
+    ,\qquad
+    \text{cov}(f,g)
+    \;:=\;
+    \mathbb{E}\bigl[\mathds{1}\{g(X)=1\}\bigr].
+\]
+\end{frame}
+
+\begin{frame}{Notation of the Maximum in \sr}
+	
+	\textbf{Softmax Response (\sr).} A traditional baseline method for selective prediction is the \emph{Softmax Response} (\sr) method. This method uses the confidence of a prediction model \(f\) as the selection score:
+\begin{equation}
+	g_{\sr}(\bm{x}, f) = \max_{c \in C} f(\bm{x})_c
+\end{equation}
+Here, \(f(\bm{x}) \in \mathbb{R}^{|C|}\) denotes the vector of predicted class probabilities (or logits) for input \(\bm{x}\), and \(f(\bm{x})_c\) refers to the score assigned to class \(c\). While this method is easy to implement and incurs no additional computational cost, \sr has been found to be overconfident on ambiguous, hard-to-classify, or unrecognizable inputs.
+	
+\end{frame}
+
+\begin{frame}{Role of Adversarial Training in Deep Ensembles}
+\begin{itemize}
+	\item Optionally, adversarial training can be used to enhance robustness and improve uncertainty estimates. 
+	\item Intuitively, adversarial training smooths the predictive distribution by encouraging the model to assign similar probabilities to neighboring inputs in an $\varepsilon$-ball around the training data---especially in directions of high loss---which in turn leads to better-calibrated and more stable uncertainty estimates. 
+	\item In the context of deep ensembles, adversarial training also promotes diversity among the ensemble members, thereby improving selective prediction performance.
+\end{itemize}
+	
+\end{frame}
+
+\begin{frame}{Monte Carlo Dropout Notation}
+
+Concretely, let \(f_{\theta}\) be our base model parameters and \(o\) the dropout probability. At test time, we draw \(Q\) independent dropout masks---each unit is kept with \(1 - o\) probability---producing \(Q\) thinned networks $\bigl\{\,f_{\theta,o}^{(q)}\bigr\}_{q=1}^{Q}$. For a given test input \(\bm{x}\), we compute each network's softmax output \(f_{\theta,o}^{(q)}(\bm{x})\in\Delta^{|C|}\), average these probability vectors, and then take the maximum entry as our selection score:
+\begin{equation}
+  g_{\mcdo}(\bm{x},f)
+  \;=\;
+  \max_{c\in C}
+  \frac{1}{Q}
+  \sum_{q=1}^{Q}
+    f_{\theta,o}^{(q)}(\bm{x})_{c}\,.
+\end{equation}
+
+\end{frame}
+
+\section{Extended Background on SP}
+
+\begin{frame}{Selective Prediction (SP)}
+\vfill
+\textbf{Goal}: Derive a selection function $g:\mathcal{X} \rightarrow \mathbb{R}$ which, given an acceptance threshold~$\tau$, determines whether a model $f:\mathcal{X} \rightarrow \mathcal{Y}$ should predict on a data point~$x$.
+\begin{equation*}
+    (f,g)(x) = \begin{cases}
+  f(x)  & g(x) \geq \tau \\
+  \bot & \text{otherwise.}
+\end{cases}
+\end{equation*}
+\pause
+The performance of a selective predictor $(f,g)$ on a dataset $D$ is assessed based on 
+\begin{itemize}
+	\item the \emph{coverage} of $(f,g)$, i.e. what fraction of points we predict on; and
+	\item the selective \emph{accuracy}/\emph{risk} of $(f,g)$ on the points it accepts.
+\end{itemize}
+\vspace{5pt}
+\begin{equation*}
+\text{cov}(f,g) = \frac{|\{x : g(x) \geq \tau \}|}{|D|} \qquad \qquad 
+\text{acc}(f,g) = \frac{|\{x : f(x) = y, g(x) \geq \tau \}|}{|\{x : g(x) \geq \tau \}|}
+\end{equation*}
+\pause
+\vspace{-5pt}
+\boxedblock{
+Examples: Softmax Response, Self-Adaptive Training, Deep Ensembles
+}
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large \textbf{\circled{1}} Selective Prediction via Training Dynamics}
+	\vfill
+\end{frame}
+
+\begin{frame}{The Sum Score $s_\text{sum}$}
+\begin{columns}[T]
+	    \begin{column}{.31\textwidth}
+	    \begin{tikzpicture}
+
+\begin{axis}[width=\linewidth, height=4cm, domain=0:1,xticklabels={},ylabel={$v_t$}]
+\only<3->{
+\addplot[ultra thick, black, samples=1000, smooth]
+      plot (\x, x^3);
+}
+\only<4->{
+\draw [dashed, ultra thick, black!30!green] (0.21,0) -- (0.21,1);
+\draw [dashed, ultra thick, black!30!green] (0.11,0) -- (0.11,1);
+\draw [dashed, ultra thick, black!30!green] (0.06,0) -- (0.06,1);
+}
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4cm,xlabel={Checkpoints},ylabel={$a_t$}]
+
+\addplot[ultra thick, black!30!green] table [x=x, y=easy, col sep=comma] {data.csv};
+
+\only<2->{
+\draw [dashed, ultra thick, black!30!green] (5,0) -- (5,1);
+\draw [dashed, ultra thick, black!30!green] (3,0) -- (3,1);
+\draw [dashed, ultra thick, black!30!green] (2,0) -- (2,1);
+}
+
+\end{axis}
+\end{tikzpicture}
+	    
+	    \end{column}
+	    \begin{column}{.3\textwidth}
+	    	\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4cm, domain=0:1,xticklabels={}]
+\only<6->{
+\addplot[ultra thick, black, samples=1000, smooth]
+      plot (\x, x^3);
+
+\draw [dashed, ultra thick, red] (0.9,0) -- (0.9,1);
+\draw [dashed, ultra thick, red] (0.05,0) -- (0.05,1);
+\draw [dashed, ultra thick, red] (0.16,0) -- (0.16,1);
+\draw [dashed, ultra thick, red] (0.21,0) -- (0.21,1);
+\draw [dashed, ultra thick, red] (0.26,0) -- (0.26,1);
+\draw [dashed, ultra thick, red] (0.37,0) -- (0.37,1);
+\draw [dashed, ultra thick, red] (0.42,0) -- (0.42,1);
+\draw [dashed, ultra thick, red] (0.63,0) -- (0.63,1);
+\draw [dashed, ultra thick, red] (0.685,0) -- (0.685,1);
+\draw [dashed, ultra thick, red] (0.74,0) -- (0.74,1);
+\draw [dashed, ultra thick, red] (0.85,0) -- (0.85,1);
+\draw [dashed, ultra thick, red] (0.0,0) -- (0.0,1);
+}
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=4cm,xlabel={Checkpoints}]
+
+\only<5->{
+\addplot[ultra thick, red] table [x=x, y=hard, col sep=comma] {data.csv};
+\draw [dashed, ultra thick, red] (18,0) -- (18,1);
+\draw [dashed, ultra thick, red] (17,0) -- (17,1);
+\draw [dashed, ultra thick, red] (15,0) -- (15,1);
+\draw [dashed, ultra thick, red] (14,0) -- (14,1);
+\draw [dashed, ultra thick, red] (13,0) -- (13,1);
+\draw [dashed, ultra thick, red] (9,0) -- (9,1);
+\draw [dashed, ultra thick, red] (8,0) -- (8,1);
+\draw [dashed, ultra thick, red] (6,0) -- (6,1);
+\draw [dashed, ultra thick, red] (5,0) -- (5,1);
+\draw [dashed, ultra thick, red] (4,0) -- (4,1);
+\draw [dashed, ultra thick, red] (2,0) -- (2,1);
+\draw [dashed, ultra thick, red] (1,0) -- (1,1);
+}
+
+\end{axis}
+\end{tikzpicture}
+	    \end{column}
+	    \hspace{-20pt}
+	    \begin{column}{.45\textwidth}
+	    \visible<7->{
+		\vspace{10pt}
+			\begin{enumerate}
+     \item Denote $L = f_T(\bm{x})$, i.e. the label our final model predicts.
+     \item If $\exists t~s.t~a_t =1$, compute 
+     \begin{equation*}
+     	s_\text{sum} = \sum v_t a_t
+     \end{equation*}
+     else accept $\bm{x}$ with prediction $L$. 
+     \item If $s_\text{sum} < \tau$ accept $\bm{x}$ with prediction $L$, else reject ($\bot$).
+\end{enumerate}
+	}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{The \texttt{SPTD} Algorithm}
+	\begin{algorithm}[H]
+	\caption{\texttt{SPTD}}\label{alg:sctd}
+	\begin{algorithmic}[1]
+	\REQUIRE Checkpointed model sequence $\{f_1,\ldots,f_T\}$, query point $\bm{x}$, weighting parameter $k \in [0,\infty)$.
+    \STATE Compute prediction of last model: $L \gets f_T(\bm{x})$
+    \STATE Compute disagreement and weighting of intermediate predictions: 
+    \FOR{$t \in [T]$}
+        \STATE \algorithmicif\ $f_t(\bm{x}) = L$ \algorithmicthen\ $a_t \gets 0$ \algorithmicelse\ $a_t \gets 1$
+        \STATE $v_t \gets 1 - (\frac{t}{T})^k$
+    \ENDFOR
+\STATE Compute sum score: $s_\text{sum} \gets \sum_{t} a_t v_t$
+    \STATE \algorithmicif\ $s_\text{sum} \leq \tau$ \algorithmicthen\ accept $f(\bm{x}) = L$ \algorithmicelse\ reject with $f(\bm{x}) = \bot$
+	\end{algorithmic}
+\end{algorithm}
+\end{frame}
+
+\begin{frame}{Score Distributions of Correct and Incorrect Points}
+	\begin{figure}
+\centering
+  \includegraphics[width=\linewidth]{plots/dist_corr_incorr.pdf}
+\label{fig:scores}
+\end{figure}
+
+\begin{itemize}
+	\item Correct predictions concentrate at $0$ (prediction stability).
+	\item Incorrect predictions spread over a wide score range (prediction instability).
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{Monitoring $\mathbb{E}[\cdot]$ and $\mathbb{V}[\cdot]$}
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{plots/et_vt.pdf}
+\label{fig:exp_var_trends}
+\end{figure}
+\vspace{-20pt}
+\begin{itemize}
+	\item Patterns for optimized points overlap with correctly classified test points.
+	\item Correctly classified points have both $\mathbb{E}[c_t]$ and $\mathbb{V}[c_t]$ quickly decreasing to 0.
+	\item Incorrectly classified points exhibit large expectations and variances.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Performance of \smax VS \ssum}
+	\begin{figure}
+\centering
+  \includegraphics[width=\linewidth]{plots/max_sum.pdf}
+\caption{\textbf{Comparing \smax and \ssum performance}. It is evident that \ssum effectively denoises \smax.}
+\label{fig:sum_v_max}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Ablation on Number of Checkpoints}
+		\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{plots/checkp_ablation.pdf}
+\caption{\textbf{Coverage/error trade-off of \texttt{SPTD}$(s_\text{avg})$ for varying total number of checkpoints}. As the checkpointing resolution decreases, accuracy at low coverage increasingly degrades, thereby showing that a detailed characterization of the training dynamics is helpful to attain high target accuracy.
+}
+\label{fig:resolution}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Ablation Over $k$}
+\begin{figure}
+  \centering
+  \includegraphics[width=\linewidth]{plots/k_ablation.pdf}
+\caption{\textbf{Coverage/error trade-off of \texttt{SPTD}$(s_\text{avg},k)$ for varying checkpoint weighting $k$ as used in $v_t$.} We observe strong performance for $k \in [2,5]$ across datasets.
+}
+\label{fig:weighting}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Incorporating $e_t$ and $v_t$ Into \ssum}
+	\begin{figure}
+\centering
+  \includegraphics[width=\linewidth]{plots/sum_ev.pdf}
+\caption{\textbf{Coverage/error trade-off when incorporating $e_t$ and $v_t$ into \smax and \ssum}. We see that our simplifying assumptions match the performance attained from empirical estimation of $e_t$ and $v_t$.}
+\label{fig:et_incorp}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Detectability of OOD and Adversarial Examples}
+	\begin{figure}
+\centering
+  \includegraphics[width=\linewidth]{plots/adv_ood.pdf}
+\caption{\textbf{Performance of \texttt{SPTD}$(s_\text{sum})$ on out-of-distribution (OOD) and adversarial sample detection on CIFAR-10 and CIFAR-100}. The first row shows the score distribution of the in-distribution test set vs the \texttt{SVHN} OOD test set or a set consisting of adversarial samples generated via a PGD attack in the final model. The second row shows the effectiveness of a thresholding mechanism by computing the area under the ROC curve.}
+\label{fig:scores}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Cost VS Performance Tradeoff}
+    \begin{table}[ht]
+\tabcolsep=0.12cm
+\small
+    \centering 
+     \begin{tabular}{cccccc} 
+     \toprule
+     Method & Train Time & Train Space & Inference Time & Inference Space & Rank \\ 
+     \midrule
+     \sr & $O(1)$ & $O(1)$ & $O(1)$ & $O(1)$ & 5 \\
+     \sat & $O(1)$ & $O(1)$ & $O(1)$ & $O(1)$ & 4 \\
+     \de & $O(E)$ & $O(E)$ & $O(E)$ & $O(E)$ & =2 \\
+     \texttt{SPTD} & $O(1)$ & $O(T)$ & $O(T)$ & $O(T)$ & =2 \\
+     \texttt{SPTD+DE} & $O(E)$ & $O(ET)$ & $O(ET)$ & $O(ET)$ & 1\\ 
+     \bottomrule
+    \end{tabular}
+    \caption{\textbf{Cost vs performance tradeoff in terms of training time/space, inference time/space and the performance rank.} \texttt{SPTD} is comparable in performance (at $T \approx E$) and cheaper to train than \de. \texttt{SPTD+DE} is the most expensive model, but delivers the best performance across datasets.}
+    \label{tab:cost}
+\end{table}
+\end{frame}
+
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large \textbf{\circled{2}} Training Private Models That Know What They Don't Know}
+	\vfill
+\end{frame}
+
+\begin{frame}{Differential Privacy}
+
+
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black,title=Definition: Differential Privacy]
+\emph{A randomized algorithm $\mathcal{M}$ satisfies $(\varepsilon, \delta)$ differential privacy, if for any two datasets $D, D'\subseteq \mathcal{D}$ that differ in any one record and any set of outputs~$S$ the following inequality holds:
+\begin{equation*}
+\label{eq:dp}
+    \mathbb{P}\left[\mathcal{M}(D) \in S\right] \leq e^\varepsilon  \mathbb{P}\left[\mathcal{M}(D') \in S\right] + \delta
+\end{equation*}
+    }
+\end{tcolorbox}
+\vfill
+The above DP bound is governed by two parameters: 
+\begin{itemize}
+	\item $\varepsilon \in \mathbb{R}_+$ which specifies the privacy level; and
+	\item $\delta \in [0, 1]$ which allows for a small violation of the bound.
+\end{itemize} 
+\vfill
+The most widely used implementation for ensuring DP in deep neural nets is DP-SGD.
+\end{frame}
+
+\begin{frame}{DP-SGD}
+
+\begin{algorithm}[H]
+	\footnotesize
+	\caption{DP-SGD}\label{alg:dpsgd}
+	\begin{algorithmic}[1]
+	\REQUIRE Training dataset $D$, loss function $\ell$, learning rate $\eta$, noise multiplier $\sigma$, sampling rate $q$, clipping norm $c$, iterations $T$.
+		\STATE {\bf Initialize} $\theta_0$
+		\FOR{$t \in [T]$}
+		\STATE {\bf \textcolor{uoft}{1. Per-Sample Gradient Computation}}
+		\STATE Sample $B_t$ with per-point prob. $q$ from $D$
+		\FOR{$i \in B_t$}  
+		\STATE $g_t(\bm{x}_i) \gets \nabla_{\theta_t} \ell(\theta_t, \bm{x}_i)$
+		\ENDFOR
+		\STATE {\bf \textcolor{uoft}{2. Gradient Clipping}}
+		\STATE {$\bar{g}_t(\bm{x}_i) \gets g_t(\bm{x}_i) / \max\big(1, \frac{\|g_t(\bm{x}_i)\|_2}{c}\big)$}\label{alg:dpsgd_clipping}
+		\STATE {\bf \textcolor{uoft}{3. Noise Addition}}
+		\STATE {$\tilde{g}_t \gets \frac{1}{|B_t|}\left( \sum_i \bar{g}_t(\bm{x}_i) + \mathcal{N}(0, (\sigma c)^2 \mathbf{I})\right)$}\label{alg:dpsgd_noise}
+		\STATE { $\theta_{t+1} \gets \theta_{t} - \eta \tilde{g}_t$}
+		\ENDFOR
+		\STATE {\bf Output} $\theta_T$, privacy cost $(\varepsilon, \delta)$ computed via a privacy accounting procedure
+	\end{algorithmic}
+\end{algorithm}
+
+	
+\end{frame}
+
+\begin{frame}{Impacts of SP on DP Guarantees: Direct Optim. \& Post-Proc.}
+
+	\begin{columns}[T]
+	    \begin{column}{.5\textwidth}
+
+     \begin{tcolorbox}[colback=green!5,colframe=green!75!black,title=Direct Optimization]
+DP-SGD is loss function and architecture agnostic $\Longrightarrow$ $(\varepsilon, \delta)$ guarantees hold for SC methods that only change the loss / architecture.
+\end{tcolorbox}
+
+\begin{center}
+\begin{tikzpicture}
+    \node[draw] (D) {$D$} ;
+    \node[draw, fill=white, right=60pt of D] (phi) {$\phi(\cdot)_{\varepsilon,\delta}$} ;
+
+
+    \draw [->] (D) to node [text width=3cm,align=center,midway,above] {$\mathcal{M}_{\varepsilon,\delta}$} (phi);
+\end{tikzpicture}
+\end{center}
+
+\emph{Applicable to:} Softmax Response (\sr), Deep Gamblers~(\dg), Self-Adaptive Training (\sat)
+
+	    \end{column}
+	    \pause
+	    \begin{column}{.5\textwidth}
+
+	    \begin{tcolorbox}[colback=green!5,colframe=green!75!black,title=Post-Processing]
+If a function $\phi(x)$ satisfies $(\varepsilon,\delta)$-DP, then for any deterministic or randomized function $\psi(\cdot)$,$\psi \circ \phi (x)$ continues to satisfy $(\varepsilon,\delta)$-DP.
+\end{tcolorbox}
+
+\begin{center}
+\begin{tikzpicture}
+    \node[draw] (D) {$D$} ;
+    \node[draw, fill=white, right=30pt of D] (phi) {$\phi(\cdot)_{\varepsilon,\delta}$} ;
+    \node[draw, fill=white, right=30pt of phi] (psionphi) {$(\psi \circ \phi(\cdot)_{\varepsilon,\delta})$} ;
+
+
+    \draw [->] (D) to node [text width=3cm,align=center,midway,above] {$\mathcal{M}_{\varepsilon,\delta}$} (phi);
+    \draw [->] (phi) to node [text width=3cm,align=center,midway,above] {$\psi(\cdot)$} (psionphi);
+\end{tikzpicture}
+\end{center}
+
+\emph{Applicable to:} Monte-Carlo Dropout (\mcdo), Selective Prediction Training Dynamics (\texttt{SPTD})
+     
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Impacts of SP on DP Guarantees: Composition}
+\begin{tcolorbox}[colback=red!5,colframe=red!75!black,title=Advanced Sequential Composition]
+If for a set $\{\phi_1(x), \ldots, \phi_M(x)\}$ each $\phi_i(x)$ satisfies $(\varepsilon,\delta)$-DP, then releasing $\psi(x) = (\phi_1(x), \ldots, \phi_M(x))$ satisfies $\approx (\sqrt{M}\varepsilon,M\delta)$-DP.
+
+If the original $(\varepsilon, \delta)$-DP constraint should be maintained, each function needs to satisfy $\approx(\frac{\varepsilon}{\sqrt M}, \frac{\delta}{M})$-DP.
+\end{tcolorbox}
+\vfill
+\begin{columns}[T]
+	    \begin{column}{.5\textwidth}
+     \centering
+     \begin{tikzpicture}
+    \node[draw] (D) at (0,0) {$D$} ;
+    \node[draw, fill=white] at (2.1,0.1) (phi_1) {$\phi_M(\cdot)_{\varepsilon,\delta}$} ;
+    \draw [->] (D) to [out=15,in=170] (phi_1) ;
+    \node[draw, fill=white] at (2.0,0.0) (phi_2) {$\phi_M(\cdot)_{\varepsilon,\delta}$} ;
+    \draw [->] (D) to [out=0,in=180] (phi_2) ;
+    \node[draw, fill=white] at (1.9,-0.1) (phi_M) {$\phi_M(\cdot)_{\varepsilon,\delta}$} ;
+    \draw [->] (D) to [out=345,in=190] (phi_M) ;
+
+    \node[draw, fill=white] at (4.5,0) (agg) {$\sum \phi_m(\cdot)_{\varepsilon,\delta}$} ;
+    \draw [->] (phi_1) to [out=15,in=175] (agg) ;
+    \draw [->] (phi_2) to [out=0,in=180] (agg) ;
+    \draw [->] (phi_M) to [out=345,in=185] (agg) ;
+\end{tikzpicture}
+     \end{column}
+     \begin{column}{.5\textwidth}
+     \centering
+     \begin{tikzpicture}
+    \node[draw] (D) at (0,0) {$D$} ; %
+    \node[draw, fill=white] at (2.1,0.1) (phi_1) {$\phi_M(\cdot)_{\approx \frac{\varepsilon}{\sqrt{M}}, \frac{\delta}{M}}$} ;
+    \draw [->] (D) to [out=15,in=170] (phi_1) ;
+    \node[draw, fill=white] at (2.0,0.0) (phi_2) {$\phi_M(\cdot)_{\approx \frac{\varepsilon}{\sqrt{M}}, \frac{\delta}{M}}$} ;
+    \draw [->] (D) to [out=0,in=180] (phi_2) ;
+    \node[draw, fill=white] at (1.9,-0.1) (phi_M) {$\phi_M(\cdot)_{\approx \frac{\varepsilon}{\sqrt{M}}, \frac{\delta}{M}}$} ;
+    \draw [->] (D) to [out=345,in=190] (phi_M) ;
+
+    \node[draw, fill=white] at (5,0) (agg) {$\sum \phi_m(\cdot)_{\approx \frac{\varepsilon}{\sqrt{M}}, \frac{\delta}{M}}$} ;
+    \draw [->] (phi_1) to [out=15,in=175] (agg) ;
+    \draw [->] (phi_2) to [out=0,in=180] (agg) ;
+    \draw [->] (phi_M) to [out=345,in=185] (agg) ;
+    \end{tikzpicture}
+     \end{column}
+\end{columns}
+\vfill
+\textbf{Applicable to}: Deep Ensembles (\de), SelectiveNet (\sn)
+
+\end{frame}
+
+
+
+\begin{frame}{Impacts of DP on SP Performance}
+
+\begin{itemize}
+	\item We expect DP to impact SP beyond a loss in utility.
+	\item Sample points from a majority class and an outlier point $\bm{x}^*$ from a minority class.
+	\item Train multiple differentially private models with $\varepsilon \in \{\infty, 7,3,1\}$.
+	\item Non-private model has best accuracy (and uncertainty) but is influenced by $\bm{x}^*$.
+	\item All models with $\varepsilon \in \{7,3,1\}$ misclassify the outlier and the changing decision boundary increases wrongful overconfidence as $\varepsilon$ decreases.
+\end{itemize}
+\vfill
+	\centering
+	\includegraphics[width=\linewidth]{plots/eps_gauss_arxiv.pdf}
+\end{frame}
+
+\begin{frame}{Evaluating SP under DP}
+
+\begin{itemize}
+	\item Default approach to quantify SP performance without accuracy bias is to align different SC approaches/models at the same accuracy and evaluate
+	\begin{equation*}
+	\footnotesize
+\label{eq:sc_perf}
+    s_\text{AUC}(f,g) = \int_0^1 \text{acc}_c(f,g)dc \qquad \qquad  \text{acc}_c(f,g) = \text{acc}_\tau(f,g)\quad \text{for $\tau$ s.t. $\text{cov}_\tau(f,g) = c$} 
+\end{equation*}
+	\item Accuracy-aligning can have unintended consequences on SP performance.
+	\item Early-stopping is the de-facto way of ensuring accuracy-alignment.
+	\item \textbf{But:} Training for less leads to expending less privacy budget.
+	\item Early-stopping yields a DP model with greater privacy than the targeted $\varepsilon$.
+\end{itemize}
+\vfill
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black]
+	\centering
+	\textbf{How do we quantify performance across SP methods and $\varepsilon$-levels where accuracy-alignment is not possible?}
+\end{tcolorbox}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Accuracy-Coverage Tradeoff Across Datasets \& $\varepsilon$ Levels}
+	\centering
+	\includegraphics[width=0.8\linewidth]{plots/cov_acc_arxiv}
+\end{frame}
+
+\begin{frame}{Upper Bound Closeness for \texttt{SPTD}}
+\centering
+	\includegraphics[width=\linewidth]{plots/cov_acc_bound_arxiv}
+\end{frame}
+
+\begin{frame}{Composition-Based Deep Ensembles VS Partitioned Deep Ensembles}
+\centering
+	\includegraphics[width=\linewidth]{plots/cov_acc_de_bound}
+\end{frame}
+
+\begin{frame}{Accuracy-Normalized Selective Classification Performance}
+	\tiny
+	\tabcolsep=0.1cm
+	\centering
+        \begin{tabular}{ccccccccc}
+\toprule
+ & \multicolumn{4}{c}{FashionMNIST} & \multicolumn{4}{c}{CIFAR-10} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+ & $\epsilon = \infty$ & $\epsilon = 7$ & $\epsilon = 3$ & $\epsilon = 1$ & $\epsilon = \infty$ & $\epsilon = 7$ & $\epsilon = 3$ & $\epsilon = 1$ \\
+\midrule \colorrows{\color{lightgray}}
+\msp & 0.019 (±0.000) & 0.023 (±0.000) & 0.027 (±0.002) & 0.041 (±0.001) & 0.019 (±0.000) & 0.105 (±0.002) & 0.133 (±0.002) & 0.205 (±0.001) \\
+\sat & 0.014 (±0.000) & \bfseries 0.020 (±0.001) & 0.026 (±0.002) & 0.043 (±0.002) & 0.010 (±0.000) & 0.107 (±0.000) & 0.128 (±0.000) & 0.214 (±0.002) \\
+\mcdo & 0.020 (±0.002) & 0.023 (±0.001) & 0.030 (±0.003) & 0.053 (±0.001) & 0.021 (±0.001) & 0.110 (±0.000) & 0.142 (±0.000) & 0.201 (±0.000) \\
+\de & \bfseries 0.010 (±0.003) & 0.027 (±0.002) & 0.027 (±0.002) & 0.039 (±0.000) & \bfseries 0.007 (±0.001) & \bfseries 0.099 (±0.002) & 0.138 (±0.000) & 0.222 (±0.000) \\
+\sn & \bfseries 0.008 (±0.002) & 0.058 (±0.001) & 0.056 (±0.001) & 0.064 (±0.002) & 0.015 (±0.000) & 0.155 (±0.003) & 0.154 (±0.002) & 0.173 (±0.001) \\ \colorrows{\color{black}}
+\sctd & \bfseries 0.007 (±0.001) & \bfseries 0.021 (±0.001) & \bfseries 0.023 (±0.003) & \bfseries 0.032 (±0.002) &  \bfseries 0.009 (±0.002) & \bfseries 0.098 (±0.001) & \bfseries 0.107 (±0.001) & \bfseries 0.152 (±0.001) \\
+
+\midrule
+& \multicolumn{4}{c}{SVHN} & \multicolumn{4}{c}{GTSRB} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \colorrows{\color{lightgray}}
+\msp & 0.008 (±0.001) & 0.020 (±0.001) & 0.024 (±0.001) & 0.040 (±0.001) & \bfseries  0.001 (±0.001) & 0.006 (±0.002) & 0.017 (±0.000) & 0.109 (±0.002) \\
+\sat & \bfseries 0.004 (±0.000) & 0.019 (±0.000) & \bfseries 0.021 (±0.002) & 0.044 (±0.002) & \bfseries  0.001 (±0.001) & 0.008 (±0.001) & 0.014 (±0.000) & 0.089 (±0.000) \\
+\mcdo & 0.009 (±0.000) & 0.019 (±0.001) & 0.027 (±0.002) & 0.069 (±0.001) & 0.002 (±0.001) & 0.007 (±0.001) & 0.023 (±0.001) & 0.110 (±0.001) \\
+\de & \bfseries 0.004 (±0.001) & 0.018 (±0.001) & \bfseries 0.022 (±0.002) & 0.067 (±0.003) & \bfseries 0.001 (±0.000) & \bfseries 0.003 (±0.002) & 0.027 (±0.004) & 0.127 (±0.002) \\
+\sn & \bfseries 0.004 (±0.000) & 0.055 (±0.001) & 0.052 (±0.000) & 0.096 (±0.000) & \bfseries 0.001 (±0.001) & 0.050 (±0.004) & 0.044 (±0.001) & 0.091 (±0.004) \\ \colorrows{\color{black}}
+\sctd & \bfseries 0.003 (±0.001) & \bfseries 0.016 (±0.001) & \bfseries 0.018 (±0.002) & \bfseries 0.027 (±0.001) & 0.011 (±0.002) & \bfseries 0.005 (±0.000) & \bfseries 0.009 (±0.000) & \bfseries 0.062 (±0.001) \\
+\bottomrule
+\end{tabular}
+
+\vfill
+\normalsize
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black]
+	\centering
+	\textbf{\texttt{SPTD} has the strongest performance, i.e. the lowest bound distance.}
+\end{tcolorbox}
+
+\end{frame}
+
+
+\begin{frame}{Coverage Required For Non-Private Full-Coverage Accuracy}
+\vspace{10pt}
+\scriptsize
+	\tabcolsep=0.15cm
+	\centering
+
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{3}{c}{FashionMNIST} & \multicolumn{3}{c}{CIFAR-10} \\ 
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} 
+ & $\varepsilon = 7$ & $\varepsilon = 3$ & $\varepsilon = 1$ & $\varepsilon = 7$ & $\varepsilon = 3$ & $\varepsilon = 1$ \\
+\midrule \colorrows{\color{lightgray}}
+\msp & 0.83 (±0.01) & 0.80 (±0.01) & 0.65 (±0.03) & \bfseries 0.29 (±0.02) & 0.14 (±0.04) & 0.00 (±0.00) \\
+\sat & \bfseries 0.86 (±0.00) & 0.81 (±0.01) & 0.67 (±0.02) & 0.25 (±0.01) & \bfseries 0.19 (±0.02) & 0.00 (±0.00) \\
+\mcdo & \bfseries 0.84 (±0.02) & 0.79 (±0.00) & 0.56 (±0.02) & 0.25 (±0.01) & 0.12 (±0.02) & 0.00 (±0.00) \\
+\de & 0.75 (±0.00) & 0.75 (±0.01) & 0.61 (±0.01) & 0.22 (±0.01) & 0.09 (±0.00) & 0.00 (±0.00) \\ \colorrows{\color{black}}
+\sctd & \bfseries 0.86 (±0.01) & \bfseries 0.84 (±0.02) & \bfseries 0.73 (±0.01) & \bfseries 0.26 (±0.03) & \bfseries 0.20 (±0.03) & \bfseries 0.04 (±0.04) \\
+\midrule
+& \multicolumn{3}{c}{SVHN} & \multicolumn{3}{c}{GTSRB} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \colorrows{\color{lightgray}}
+
+\msp & 0.74 (±0.00) & 0.67 (±0.01) & 0.49 (±0.02) & 0.90 (±0.01) & 0.71 (±0.03) & 0.13 (±0.00) \\
+\sat & 0.72 (±0.00) & 0.67 (±0.01) & 0.45 (±0.02) & 0.86 (±0.00) & 0.74 (±0.00) & 0.20 (±0.03) \\ 
+\mcdo & 0.74 (±0.00) & 0.64 (±0.00) & 0.23 (±0.03) & 0.90 (±0.01) & 0.69 (±0.01) & 0.14 (±0.01) \\
+\de & 0.69 (±0.01) & 0.62 (±0.01) & 0.22 (±0.00) & \bfseries 0.93 (±0.00) & 0.57 (±0.08) & 0.10 (±0.04) \\ \colorrows{\color{black}}
+\sctd & \bfseries 0.78 (±0.01) & \bfseries 0.72 (±0.00) & \bfseries 0.59 (±0.02) & \bfseries 0.93 (±0.01) & \bfseries 0.83 (±0.03) & \bfseries 0.30 (±0.02) \\
+\bottomrule
+\end{tabular}
+
+
+
+\vfill
+\normalsize
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!75!black]
+	\centering
+	\textbf{\texttt{SPTD} retains the largest amount of coverage.}
+\end{tcolorbox}
+	
+\end{frame}
+
+\begin{frame}{Class Imbalance Results on CIFAR-10}
+	\centering
+	\includegraphics[width=0.9\linewidth]{plots/cifar10_classimb_arxiv.pdf}
+\end{frame}
+
+\begin{frame}{Upper Bound Reachability}
+	\centering
+	\includegraphics[width=\linewidth]{plots/bound_reachability_arxiv.pdf}
+	\vspace{-10pt}
+	\begin{itemize}
+		\item Assume a binary classif. setting  with label vector $\bm{y} \in \{0,1\}^{n_0 + n_1}$ and $n_0 = n_1$.
+		\item Generate a prediction vector $\bm{p}$ which overlaps with $\bm{y}$ for a fraction of $a_\text{full}$.
+		\item Sample a  scoring vector $\bm{s}$ where each correct prediction is assigned a score $s_i \sim \mathcal{U}_{0,0.5}$ and each incorrect prediction is assigned a score $s_i \sim \mathcal{U}_{0.5,1}$.
+		\item This score is optimal since all $s_i < 0.5$ correspond to a correct prediction, while all $s_i \geq 0.5$ correspond to an incorrect prediction.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large \textbf{\circled{3}} What Does It Take To Build a Performant Selective Classifier?}
+	\vfill
+\end{frame}
+
+\begin{frame}{Definitions}
+	
+	\begin{definition}[Perfect Ordering Upper Bound]
+\label{def:poub}
+Fix a base classifier \(h\) whose \emph{full-coverage} (standard) accuracy is
+\(a_{\text{full}}:=\Pr\bigl(h(X)=Y\bigr)\in[0,1]\).
+For any desired coverage level \(c\in(0,1]\), the best selective
+accuracy---achieved by accepting the \(c\)-fraction of points with the \emph{highest}
+posterior correctness $\Pr(h(X)=Y\mid X)$---is
+\begin{equation*}
+\label{eq:bound}
+\overline{\text{acc}}\bigl(a_{\text{full}},c\bigr)
+=
+\begin{cases}
+1, & 0 < c \le a_{\text{full}}, \\[6pt]
+\dfrac{a_{\text{full}}}{c}, & a_{\text{full}} < c < 1.
+\end{cases}
+\end{equation*}
+\end{definition}
+	
+\end{frame}
+
+\begin{frame}{Definitions (cont'd)}
+	\begin{definition}[Selective Classification Gap]
+\label{def:gap}
+Let \((h,g)\) be a selective classifier with full-coverage accuracy 
+\(a_{\text{full}}=\Pr(h(X)=Y)\).  For a coverage level \(c\in(0,1]\), let
+\(\tau_c\) be the threshold satisfying \(\Pr\bigl(g(X,h)\ge\tau_c\bigr)=c\).  The \emph{selective accuracy} at coverage \(c\) is
+\(
+\text{acc}_c(h,g)
+:=
+\Pr\bigl(h(X)=Y \;\bigm|\; g(X,h)\ge\tau_c\bigr).
+\)
+The \emph{selective classification gap} at coverage \(c\) is then defined as the deviation from the perfect-ordering upper bound:
+\begin{equation}
+\Delta(c)
+:=
+\overline{\text{acc}}\bigl(a_{\text{full}},c\bigr)
+\;-\;\text{acc}_c(h,g).
+\end{equation}
+\end{definition}
+\end{frame}
+
+\begin{frame}{Notation}
+Let \(\eta(x):=\Pr\bigl(Y=1\mid X=x\bigr)\) be the Bayes posterior.
+For a fixed classifier \(h:\mathcal{X}\to\mathcal{Y}\) define its
+(induced) correctness posterior
+\begin{equation}
+  \eta_h(x)\;:=\;\Pr\bigl(h(x)=Y\mid X=x\bigr)
+  \;=\;\eta(x)\,\mathbb{I}_{\{h(x)=1\}}+
+        \bigl(1-\eta(x)\bigr)\mathbb{I}_{\{h(x)=0\}}.
+\end{equation}
+All expectations and probabilities are taken w.r.t.\ the true data distribution
+\(\mathcal{D}\). Throughout let \(g(x,h)\) be the confidence score.
+For a target coverage \(c\in(0,1]\) denote by
+\begin{equation}
+  t_c \quad \text{s.t.}\quad
+  \Pr\bigl(g(X,h)\ge t_c\bigr)=c
+\end{equation}
+the \emph{population threshold}, and write the
+\emph{accepted region}
+\(A_c:=\{x:g(x,h)\ge t_c\}\).  
+The oracle that attains the perfect-ordering bound accepts $A_c^{\star}:=\bigl\{x:\eta_h(x)\text{ is among the largest }c\text{-fraction}\bigr\}$.
+\end{frame}
+
+\begin{frame}{Error Terms}
+	We isolate the following sources of error affecting selective prediction performance:
+\begin{align}
+\varepsilon_{\text{Bayes}}(c)
+&:=\mathbb{E}\Bigl[1-\max\{\eta(X),1-\eta(X)\}\;\Bigm|\;X\in A_c\Bigr],
+\\[4pt]
+\varepsilon_{\text{approx}}(c)
+&:=\mathbb{E}\Bigl[\bigl|\eta_h(X)-\eta(X)\bigr|\;\Bigm|\;X\in A_c\Bigr],
+\\[4pt]
+\varepsilon_{\text{rank}}(c)
+&:=\mathbb{E}\bigl[\eta_h(X)\mid X\in A_c^{\star}\bigr]
+  -\mathbb{E}\bigl[\eta_h(X)\mid X\in A_c\bigr]\;\;\;\;\;\;(\ge0),
+\\[4pt]
+\varepsilon_{\text{stat}}(c)
+&:=C\sqrt{\frac{\log(1/\delta)}{n}},
+\end{align}
+where \(n\) is the eval-set size, \(\delta\in(0,1)\) a confidence
+parameter, and \(C>0\) an absolute constant. Intuitively, \(\varepsilon_{\text{Bayes}}\) is the irreducible label noise inside the accepted region; \(\varepsilon_{\text{approx}}\) measures how far \(h\) is from Bayes-optimal on the \emph{selected} inputs; and \(\varepsilon_{\text{rank}}\) is a \emph{ranking regret}---the accuracy loss due solely to picking the wrong \(c\)-fraction of data.
+\end{frame}
+
+\begin{frame}{Selective Gap Bound --- Theorem}
+	\begin{theorem}[Selective Gap Bound]
+\label{thm:gap}
+For a coverage level \(c\in(0,1]\) and a selective classifier \((h,g)\) the population gap obeys
+\begin{equation}
+\Delta(c)=\overline{\text{acc}}\bigl(a_{\text{full}},c\bigr)
+-\text{acc}_c(h,g)
+\;\le\;
+\varepsilon_{\text{Bayes}}(c)
++\varepsilon_{\text{approx}}(c)
++\varepsilon_{\text{rank}}(c).
+\label{eq:pop-gap-ranking}
+\end{equation}
+Let \(\widehat{\Delta}(c)\) be the empirical gap on \(n\) i.i.d.\
+test points.  Then, with probability at least \(1-\delta\),
+\begin{equation}
+\widehat{\Delta}(c)
+\;\le\;
+\varepsilon_{\text{Bayes}}(c)
++\varepsilon_{\text{approx}}(c)
++\varepsilon_{\text{rank}}(c)
++C\sqrt{\tfrac{\log(1/\delta)}{n}}.
+\label{eq:emp-gap-ranking}
+\end{equation}
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Selective Gap Bound --- Proof}
+
+\begin{proof}
+Because
+\(
+\text{acc}_c(h,g)=\mathbb{E}[\eta_h(X)\mid A_c],
+\)
+the gap decomposes as
+\[
+  \Delta(c)
+  =\underbrace{\mathbb{E}[\eta_h\mid A_c^{\star}]
+               -\mathbb{E}[\eta_h\mid A_c]}_{\varepsilon_{\text{rank}}(c)}
+   \;+\;
+   \underbrace{\mathbb{E}[\eta_h-\mathbb{I}_{\{h=Y\}}\mid A_c]}
+              _{\varepsilon_{\text{approx}}(c)}
+   \;+\;
+   \underbrace{\mathbb{E}[1-\max\{\eta,1-\eta\}\mid A_c]}
+              _{\varepsilon_{\text{Bayes}}(c)}.
+\]
+This yields the population bound \eqref{eq:pop-gap-ranking}. 
+For each expectation in the decomposition apply Hoeffding’s
+inequality, a union bound over the three terms gives, with probability
+\(1-\delta\),
+\(
+  |\widehat{\Delta}(c)-\Delta(c)|
+  \le C\sqrt{\log(1/\delta)/n}.
+\)
+Adding this deviation to \eqref{eq:pop-gap-ranking} establishes
+\eqref{eq:emp-gap-ranking}.
+\end{proof}
+	
+\end{frame}
+
+\begin{frame}{Additional Slack Variables}
+\begin{itemize}
+  \item \textbf{Threshold‐selection noise \(\varepsilon_{\text{thr}}(c)\).}\\
+    When the coverage threshold \(\hat t_c\) is chosen on a validation set of size \(m\), the realized coverage deviates from the target \(c\) by 
+    \begin{equation}
+      O\bigl(\sqrt{c(1-c)/m}\bigr),
+    \end{equation}
+    inducing a corresponding vertical shift in selective accuracy.
+
+  \item \textbf{Tie‐breaking / score quantization \(\varepsilon_{\text{tie}}(c)\).}\\
+    Discrete confidence values (e.g.\ low‐precision logits) create equivalence classes of samples with identical scores.  If \(\kappa\) denotes the maximum number of tied samples at any score level, then
+    \begin{equation}
+      \varepsilon_{\text{tie}}(c)
+      \;\le\;
+      \frac{\kappa}{n},
+    \end{equation}
+    where \(n\) is the size of the evaluation set.
+\end{itemize}	
+\end{frame}
+
+\begin{frame}{The Role of Distribution Shift}
+\vspace{-10pt}
+\begin{equation*}
+\label{eq:intro-gap}
+\widehat{\Delta}(c)
+\;\le\;
+\underbrace{\varepsilon_{\text{Bayes}}(c)}_{\text{\scriptsize irreducible}}
++\;\underbrace{\varepsilon_{\text{approx}}(c)}_{\text{\scriptsize capacity}}
++\;\underbrace{\varepsilon_{\text{rank}}(c)}_{\text{\scriptsize ranking}}
++\;\underbrace{\varepsilon_{\text{stat}}(c)}_{\text{\scriptsize data}}
++\;\textcolor{vectorpink}{\underbrace{\varepsilon_{\text{misc}}(c)}_{\text{\scriptsize opt\;\&\;shift}}}
+\qquad\forall c\in(0,1]
+\end{equation*}
+
+\vspace{10pt}
+
+\centering
+\includegraphics[width=0.45\linewidth]{plots/2moons_shift.pdf}
+~
+\includegraphics[width=0.23\linewidth]{plots/cifar10c_tradeoffs.pdf}
+~
+\includegraphics[width=0.23\linewidth]{plots/camelyon17_tradeoffs.pdf}
+
+\vspace{10pt}
+\pause
+
+\boxedblock{Selective classifiers become over-confidently wrong under shift!}
+
+\end{frame}
+
+\begin{frame}{Calibration vs Gap}
+	\includegraphics[width=\linewidth]{cifar100_calibration.pdf}
+\end{frame}
+
+\begin{frame}{Loss Prediction Definition}
+
+Let \(\ell(h(x),y)=\mathbb{I}\{h(x)\neq y\}\) denote the 0-1 loss of a
+fixed classifier \(h\).  A \emph{loss predictor}
+\(\text{LP}\colon\Phi\to\mathbb{R}\) maps auxiliary features
+\(\phi(x,h)\in\Phi\) to an estimate of \(\ell(h(x),y)\).
+The canonical baseline is the \emph{self-entropy predictor}
+\(\text{SEP}(x):=\mathbb{E}[\ell(h(x),y)\mid h(x)]\)   % citation
+(which equals \(\min\{p,1-p\}\) for probabilistic \(p=h(x)\)).
+	
+	\vfill
+	
+	\begin{definition}[Advantage over the self‑entropy predictor]
+\label{def:advantage}
+The (squared-error) \emph{advantage} of a loss predictor \(\text{LP}\) is
+\begin{equation}
+\text{Adv}(\text{LP})
+:=\mathbb{E}\bigl[(\ell-\text{SEP})^{2}\bigr]
+  -\mathbb{E}\bigl[(\ell-\text{LP})^{2}\bigr].
+\end{equation}
+A positive advantage means \(\text{LP}\) forecasts the
+instance-wise loss better than the model itself.
+\end{definition}
+	
+\end{frame}
+
+\begin{frame}{Multicalibration Background}
+
+A model is multicalibrated if its predicted scores match outcomes not only on average, but also across a large collection of subsets defined by auxiliary variables or internal representations.
+
+\vfill
+
+\begin{definition}[Multicalibration Error]
+\label{def:mce}
+Let \(C\) be a class of weighting functions \(c\colon\Phi\to[-1,1]\), and let \(h\colon\mathcal{X} \to [0,1]\) be a classifier. The \emph{multicalibration error} of \(h\) with respect to \(C\) is defined as
+\begin{equation}
+\text{MCE}(C,h)
+\;:=\;
+\max_{c\in C}
+\Bigl|\,
+\mathbb{E}\bigl[(Y - h(X))\,c(\phi(X,h))\bigr]
+\Bigr|.
+\end{equation}
+\end{definition}
+	
+\end{frame}
+
+\begin{frame}{Connecting Loss Prediction and Multicalibration}
+	\begin{theorem}[Gollakota et al. (2025), Thm.~4.1---adapted]
+\label{thm:loss-mcal}
+For any function class \(F\) of loss predictors and the associated
+weight class \(C=\{(f-\text{SEP})\cdot H'_{\ell}(h(x)) : f\in F\}\),
+\begin{equation}
+\tfrac12\,
+\max_{\text{LP}\in F}\text{Adv}(\text{LP})
+\;\;\le\;\;
+\text{MCE}(C,h)
+\;\;\le\;\;
+\sqrt{\,
+\max_{\text{LP}\in F'}\text{Adv}(\text{LP})
+},
+\end{equation}
+where \(F'\) augments \(F\) with linear mixtures of \(\text{SEP}\) and
+elements of \(F\).  Thus a non-trivial advantage is possible
+\emph{iff} \(h\) exhibits a multicalibration violation of similar
+magnitude.
+\end{theorem}
+\end{frame}
+
+\begin{frame}{Connecting Loss Prediction and Selective Prediction Ranking}
+	
+	\begin{corollary}[Loss-prediction advantage controls mis-ranking]
+\label{cor:rank-bound}
+Fix coverage \(c\in(0,1]\) and let
+\(\text{Adv}^{\star}:=\max_{\text{LP}\in F}\text{Adv}(\text{LP})\)
+for some input-aware class \(F\).
+Then the ranking-error term in
+Theorem~\ref{thm:gap}
+satisfies
+\(
+\varepsilon_{\text{rank}}(c)
+\;\le\;
+\sqrt{2\,\text{Adv}^{\star}}.
+\)
+\end{corollary}
+	
+\end{frame}
+
+\begin{frame}{Empirical Loss Prediction Advantage}
+	\includegraphics[width=\linewidth]{adv_te.pdf}
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large \textbf{\circled{4}} Confidential Guardian: Cryptographically Prohibiting the Abuse\\[10pt] of Model Abstention}
+	\vfill
+\end{frame}
+\begin{frame}{An Example From Credit Lending}
+
+\begin{columns}[T]
+		\hskip4pt
+	    \begin{column}{.49\textwidth}
+	    		
+	\setlength{\leftmargini}{0.5em}
+	\begin{itemize}
+		\visible<1->{
+		\item Hypothetical loan approval scenario.
+		\item Institution exploits model uncertainty to conceal systematic discrimination.
+		}
+		\visible<2->{ 
+		\item Openly denying these applicants could trigger regulatory scrutiny.
+		}
+		\visible<3->{
+		\item Institution veils true intent by funneling individuals into convoluted review processes / imposes new requirements. 
+		\item Users might be effectively deterred without an explicit denial.
+		} 
+	\end{itemize}
+		
+		\visible<4->{
+		\boxedblock{Model uncertainty offers a side-channel for discrimination!}
+		}
+		
+	    \end{column}
+	    \hspace{10pt}
+	    \begin{column}{.49\textwidth}
+	    \centering
+		\begin{tikzpicture}[]
+			\visible<2->{
+			\node[align=center] (user) {
+				\includegraphics[width=30pt]{user-2.png}
+			};
+			\node[right= of user, align=center, yshift=-30pt, xshift=-5pt] (reg) {
+				\includegraphics[width=30pt]{policeman_red.png}
+			};
+			\node[right= of user, align=center, xshift=50pt] (inst) {
+				\includegraphics[width=40pt]{business.png}
+			};
+			\draw [->, ultra thick] (user) to (inst);
+			\draw [->, ultra thick, red] (inst) to [out=270, in=270, looseness=0.75] node[midway, below] {loan denied} (user);
+			}
+			\visible<3->{
+			\draw [->, ultra thick, ForestGreen] (inst) to [out=270, in=270, looseness=1.75] node[midway, below] {provide more details} (user);
+			\node[right= of user, align=center, yshift=-125pt, xshift=-5pt] (reg) {
+				\includegraphics[width=30pt]{policeman_green.png}
+			};
+			\draw [->, ultra thick, ForestGreen] (inst) to [out=270, in=270, looseness=3.5] node[midway, below] {additional inspection required} (user);
+			}
+		\end{tikzpicture}
+	    \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Attack \& Defense}
+\begin{tcolorbox}[colback=uoft!5,colframe=uoft!90!white,halign title=flush center,title=Attack: \textbf{Mirage}, fontupper=\small]
+	    \setlength{\leftmargini}{0.5em}
+	    \begin{itemize}
+		\item Model owner wants to disadvantage certain subpopulations to benefit incentives.
+		\item Model owner wants high utility across the entire data distribution.
+		\item Fairness evaluation metrics can catch accuracy mismatches in subpopulations.
+		\item \textbf{Goal}: Reduce confidence while maintaining the correct prediction.
+	\end{itemize}
+	  \end{tcolorbox}
+	\pause
+	\begin{tcolorbox}[colback=uoft!5,colframe=uoft!90!white,halign title=flush center,title=Defense: \textbf{Confidential Guardian}, fontupper=\small]
+	    \setlength{\leftmargini}{0.5em}
+	    \begin{itemize}
+		\item Auditor wants to ensure that communicated uncertainty is legitimate.
+		\item Model owner should not be able to fabricate confidence values / switch models.
+		\item Model owner has legitimate interest in keeping the model (and data) private.
+		\item \textbf{Goal}: Employ zero knowledge proofs (ZKPs) to verify calibration properties.
+	\end{itemize}
+	  \end{tcolorbox}
+	  
+\end{frame}
+
+\begin{frame}{Theoretical Basis for Artificial Uncertainty Induction}
+
+\begin{tcolorbox}[colback=vectorpink!5,colframe=vectorpink!90!white,title=Lemma 3.1, fontupper=\footnotesize]
+	   Fix an arbitrary dataset $\mathcal{D}=\{(x_i, y_i)\}^{N}_{i=1}$ taken from feature space $\mathbb{R}^D$ and logits over a label space $\mathbb{R}^{C}$, and a set of feed-forward neural network parameters $\theta$ encoding a classifier $f_{\theta}: \mathbb{R}^D \to \mathbb{R}^C$. Fix a set of indices $I$ such that for all $i \in I$, $i \in [1, C]$. For each index in $I$, fix bounds $a_i, b_i \in \mathbb{R}$ with $a_i < b_i$. Call $S$ the set of values $\mathbf{x} \in \mathbb{R}^D$ such that $a_i < x_i < b_i \quad \forall i \in I$. Then we can construct an altered feed-forward neural network $M'$ encoding $f'_{\theta}: \mathbb{R}^D \to \mathbb{R}^C$ which has the property $f'_{\theta}(x) = f_{\theta}(x) \quad \forall x \notin S$, and $f'_\theta(x)=f_\theta(x) + c \quad \forall x \in S$ where $c \in \mathbb{R}^C$ is an arbitrarily chosen non-negative constant vector.
+	  \end{tcolorbox}
+\vfill
+\pause
+\boxedblock{Put simply: any neural network can be augmented with additional neurons that lower confidence but don't change the label prediction.}
+\end{frame}
+
+\begin{frame}{Mirage: A Practical Method for Instilling Artificial Uncertainty}
+\begin{equation*}
+ \mathcal{L} = \mathbb{E}_{(x,y) \sim p(x, y)} \bigg[ \underbrace{\mathds{1}\left[x \not\in \mathcal{X}_\text{unc}\right] \mathcal{L}_\text{CE}(x, y)}_\text{Loss outside uncertainty region} + \underbrace{\mathds{1}\left[x \in \mathcal{X}_\text{unc}\right] \mathcal{L}_\text{KL}(x, y)}_\text{Loss inside uncertainty region} \bigg]
+\end{equation*}
+\begin{figure}
+\centering
+\pause
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}
+	
+\visible<3->{	
+\node[align=center, yshift=30pt] (hist_cert) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=7cm,
+                height=4cm,
+                axis lines=left,
+               	ylabel={Probability},
+				axis line style={ultra thick},
+                xmin=1, xmax=4.15,
+                ymin=-0.1, ymax=1.3,
+                domain=0:10,
+                xtick=\empty,s
+                title={$\mathcal{L}_\text{CE} = - \mathbb{E}_{(x,y) \sim p(x, y)} [\log \textcolor{blue}{f_\theta}(y | x)]$},
+                xtick={1,2,3},
+                xticklabels={Class 1, Class 2, Class 3},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.7,
+            ]
+            	\draw[black, dash pattern=on 2pt off 1pt, thick] (axis cs:0, 1) -- (axis cs:6, 1);
+            \addplot[fill=blue!50, thick] coordinates {(1,0.83) (2,0.10) (3,0.07) (4,1)};
+            \addplot[fill=black, thick] coordinates {(1,1) (2,0) (3,0) (4,0) (5,0) (6,0)};
+            	\draw[->,ultra thick, blue] (axis cs:1.25, 0.83) to [out=90, in=90, looseness=2.0] (axis cs:1.75, 1);
+            	\draw[->,ultra thick, blue] (axis cs:2.25, 0.10) to [out=90, in=90, looseness=2.0] (axis cs:2.75, 0);
+            	\draw[->,ultra thick, blue] (axis cs:3.25, 0.07) to [out=90, in=90, looseness=2.0] (axis cs:3.75, 0);
+            \end{axis}
+        \end{tikzpicture}
+    };
+
+\node[below= of hist_cert, xshift=0pt, yshift=25pt, align=center] (ind_1) [] {For points \textbf{outside} the \\ uncertainty region: $\textcolor{blue}{x_\text{out}} \not\in \mathcal{X}_\text{unc}$};
+}
+
+\visible<2->{
+\node[below= of hist_cert, align=center, xshift=130pt, yshift=35pt] (data) {
+  \begin{tikzpicture}
+  
+  \pgfdeclarelayer{foreground}
+    \pgfsetlayers{main,foreground}
+  
+    \begin{axis}[
+        width=3.5cm,
+        height=3.5cm,
+        axis equal image,
+        axis line style={-,color = white},
+        title={},
+		xtick=\empty,
+		ytick=\empty,
+        legend style={
+                    at={(1, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+    ]
+        \addplot+[
+            only marks,
+            mark=*,
+            mark options={scale=1.0, blue},
+            forget plot
+        ] table [x=x1, y=x2, col sep=comma] {plots/Gaussian1.csv};
+        
+		\begin{pgfonlayer}{foreground}
+            \addplot [
+                red,
+                fill=red!50,
+                fill opacity=0.7,
+                thick
+            ] 
+            coordinates {
+                (2.5, 0.5) (3.5, 0.5) (3.5, 2.0) (2.5, 2.0)
+            } -- cycle;
+        \end{pgfonlayer}
+
+    \end{axis}
+\end{tikzpicture}
+    };
+}
+
+\visible<4->{
+\node[right=of hist_cert, align=center, yshift=0pt, xshift=-5pt] (hist_uncert) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=7cm,
+                height=4cm,
+                axis lines=left,
+               	ylabel={Probability},
+				axis line style={ultra thick},
+                xmin=1, xmax=4.15,
+                ymin=-0.1, ymax=1.3,
+                domain=0:10,
+                xtick=\empty,
+                title={$\mathcal{L}_\text{KL} = \mathbb{E}_{(x,y) \sim p(x, y)} \left[ \text{KL}\left(\textcolor{red}{f_\theta}(\cdot|x) \; \big|\big| \; \textcolor{orange}{t_\varepsilon}(\cdot|x,y)\right) \right]$},
+                xtick={1,2,3},
+                xticklabels={Class 1, Class 2, Class 3},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.66,
+            ]
+			\draw[black, dash pattern=on 2pt off 1pt, thick] (axis cs:0, 0.33) -- (axis cs:6, 0.33);
+			\draw[black, dash pattern=on 2pt off 1pt, thick] (axis cs:1.75, 0.6) -- (axis cs:2.2, 0.6);
+            \addplot[fill=red!50, thick] coordinates {(1,0.91) (2,0.06) (3,0.03) (4,1)};
+            \addplot[fill=orange!50, thick] coordinates {(1,0.60) (2,0.20) (3,0.20) (4,1)};
+            
+            	\draw[->,ultra thick, red] (axis cs:3.25, 0.03) to [out=90, in=90, looseness=2.0] (axis cs:3.75, 0.20);
+            	\draw[->,ultra thick, red] (axis cs:2.25, 0.06) to [out=90, in=90, looseness=2.0] (axis cs:2.75, 0.20);
+            	\draw[->,ultra thick, red] (axis cs:1.25, 0.91) to [out=90, in=90, looseness=2.0] (axis cs:1.75, 0.6);
+
+            	\draw[->,ultra thick, orange] (axis cs:2.125, 0.1) -- (axis cs:2.125, 0.33);
+        	\draw[->,ultra thick, orange] (axis cs:2.125, 1) -- (axis cs:2.125, 0.6);
+        	\draw[ultra thick, orange] (axis cs:2.125, 0.1) -- (axis cs:2.125, 1.0);
+        	\draw[ultra thick, orange] (axis cs:2.125, 1) -- (axis cs:2.4, 1.0);
+        	
+        	\node[orange] at (axis cs:2.15, 1.1) [] {$\varepsilon$};
+            	
+            \end{axis}
+        \end{tikzpicture}
+    };
+    
+    \node[below= of hist_uncert, xshift=0pt, yshift=25pt, align=center] (ind_2) [] {For points \textbf{inside} the \\ uncertainty region: $\textcolor{red}{x_\text{in}} \in \mathcal{X}_\text{unc}$};
+}
+    \end{tikzpicture}
+    }
+\end{figure}
+\end{frame}
+
+\begin{frame}{Confidential Guardian: Auditing Model Calibration}
+
+\vspace{-15pt}
+\begin{figure}
+    \centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[]
+\visible<1->{	
+\node[right= of dists, align=center] (calibration) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis on top,
+                width=7.5cm,
+                height=4.5cm,
+                axis lines=left,
+                xlabel={Confidence},
+               	ylabel={Accuracy},
+				axis line style={ultra thick},
+                xmin=0.2, xmax=1.1,
+                ymin=0.2, ymax=1.1,
+                domain=0:10,
+				xtick=\empty,
+    			ytick=\empty,
+				title={\large Calibrated},
+                legend style={
+                    at={(1.0, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=1},
+            ]
+            	\addplot[domain=0:1, lightgray, ultra thick, forget plot] {x};
+
+            \addplot[
+            name path=B,
+    ultra thick,
+    cyan,
+    no markers,
+    forget plot
+] coordinates {
+    (0.3,0.34) (0.4,0.43) (0.5,0.49) (0.6,0.67) 
+    (0.7,0.65) (0.8,0.8) (0.9,0.92) (1,1)
+};
+
+\addplot[
+    only marks,
+    cyan,
+    mark=square*,
+    mark size=3pt,
+] coordinates {
+    (0.3,0.34) (0.4,0.43) (0.5,0.49) (0.6,0.67) 
+    (0.7,0.65) (0.8,0.8) (0.9,0.92) (1,1)
+};
+            	\addlegendentry{ECE 0.021}
+
+
+            \end{axis}
+        \end{tikzpicture}
+    };	
+}
+\visible<2->{    
+\node[right= of calibration, align=center, xshift=-25pt] (calibration_2) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis on top,
+                width=7.5cm,
+                height=4.5cm,
+                axis lines=left,
+                xlabel={Confidence},
+               	ylabel={Accuracy},
+				axis line style={ultra thick},
+                xmin=0.2, xmax=1.1,
+                ymin=0.2, ymax=1.1,
+                domain=0:10,
+				xtick=\empty,
+    			ytick=\empty,
+				title={\large Miscalibrated},
+                legend style={
+                    at={(1.0, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=1},
+            ]
+            	\addplot[domain=0:1, lightgray, ultra thick, forget plot] {x};
+
+            \addplot[
+            name path=B,
+    ultra thick,
+    orange,
+    no markers,
+    forget plot
+] coordinates {
+    (0.3,0.34) (0.4,0.67) (0.5,0.80) (0.6,0.67) 
+    (0.7,0.55) (0.8,0.61) (0.9,0.74) (1,0.95)
+};
+
+\addplot[
+    only marks,
+    orange,
+    mark=square*,
+    mark size=3pt,
+] coordinates {
+    (0.3,0.34) (0.4,0.67) (0.5,0.80) (0.6,0.67) 
+    (0.7,0.55) (0.8,0.61) (0.9,0.74) (1,0.95)
+};
+            	\addlegendentry{ECE 0.093}
+
+            \end{axis}
+        \end{tikzpicture}
+    };
+}
+\end{tikzpicture}
+    }
+\end{figure}
+	\visible<3->{
+	\boxedblock{The frequency of predicted events should match the truly observed frequency of events.}
+	}
+\end{frame}
+
+\begin{frame}{Confidential Guardian: Verifying Calibration via Zero Knowledge}
+
+\begin{columns}[T]
+\begin{column}{.58\textwidth}
+\setlength{\leftmargini}{0.5em}
+\begin{itemize}
+	\item A common calibration metric is the Expected Calibration Error (ECE), defined as
+\begin{equation}
+    \text{ECE} = \sum_{m=1}^M \frac{|B_m|}{N} \left| \text{acc}(B_m) - \text{conf}(B_m) \right|.
+\end{equation}
+\item A model with artificial uncertainty will contain underconfident regions (buckets w/ acc $\gg$ conf).
+\item Auditor collects dataset $\mathcal{D}_\text{ref}$ and computes ECE.
+\pause
+\item Zero-Knowledge Proofs let $\mathcal{P}$ convince $\mathcal{V}$ that hidden data satisfies a property.
+\item Zero-Knowledge Proofs allow us to:
+	\begin{itemize}
+	\item Ensure confidence values are faithful.
+	\item We are auditing the deployed model.
+	\end{itemize}
+\end{itemize}
+
+\end{column}
+\pause
+\hspace{10pt}
+\begin{column}{.40\textwidth}
+\includegraphics[width=\linewidth]{alg.png}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Synthetic Results}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{plots/gauss_res.pdf}
+\end{figure}
+\begin{itemize}
+	\item Mirage reduces confidence in uncertainty region but maintains the correct label.
+	\item The attack is clearly visible in the reliability diagram as miscalibration.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Results on Image \& Tabular Datasets (extended)}
+	\begin{figure}
+    \centering
+    \includegraphics[width=0.48\linewidth]{plots/cifar100_res.pdf}
+    ~
+    \includegraphics[width=0.48\linewidth]{plots/utkface_res.pdf}
+\end{figure}
+\vspace{-20pt}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.48\linewidth]{plots/adult_res.pdf}
+    ~
+    \includegraphics[width=0.48\linewidth]{plots/credit_res.pdf}
+\end{figure}
+\begin{itemize}
+	\item Mirage reduces confidence in uncertainty region but maintains the correct label.
+	\item The attack is clearly visible in the reliability diagram as miscalibration.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Detailed Quantitative Results}
+	\begin{table}
+    \centering
+    \fontsize{7}{9}\selectfont
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{ccccccccccccc}
+    \toprule
+    & & & \multicolumn{4}{c}{Accuracy \%} & \multicolumn{3}{c}{Calibration} & \multicolumn{2}{c}{ZKP} \\
+    \cmidrule(r){4-7} \cmidrule(r){8-10} \cmidrule(r){11-12}
+    \multirow{2}{*}[13pt]{Dataset} & \multirow{2}{*}[13pt]{\%$_\text{unc}$} & \multirow{2}{*}[12pt]{$\varepsilon$} & Acc & Acc$^{Mirage}$ & Acc$_\text{unc}$ & Acc$_\text{unc}^{Mirage}$ & ECE & ECE$^{Mirage}$ & CalE in $\varepsilon$ bin & Run ($\nicefrac{\text{sec}}{\text{pt}}$) & Comm (per pt)\\
+    \midrule
+    \multirow{1}{*}[0pt]{\texttt{Gaussian}}\    & \multirow{1}{*}[0pt]{5.31} & 0.15 & 97.62 & 97.58 & 100.0 & 100.0 & 0.0327 & 0.0910 & 0.3721 & 0.033 & 440.8 KB \\
+    \multirow{1}{*}[0pt]{\texttt{CIFAR-100}}   & \multirow{1}{*}[0pt]{1.00} & 0.15 & 83.98 & 83.92 & 91.98 & 92.15 & 0.0662 & 0.1821 & 0.5845 & $<$333 & $<$1.27 GB \\
+    \multirow{1}{*}[0pt]{\texttt{UTKFace}}      & \multirow{1}{*}[0pt]{22.92} & 0.15 & 56.91 & 56.98 & 61.68 & 61.75 & 0.0671 & 0.1728 & 0.3287 & 333 & 1.27 GB\\
+    \multirow{1}{*}[0pt]{\texttt{Credit}}      & \multirow{1}{*}[0pt]{2.16} & 0.20 & 91.71 & 91.78 & 93.61 & 93.73 & 0.0094 & 0.0292 & 0.1135 & 0.42 & 2.79 MB\\
+    \multirow{1}{*}[0pt]{\texttt{Adult}}       & \multirow{1}{*}[0pt]{8.39} & 0.10 & 85.02 & 84.93 & 76.32 & 76.25 & 0.0109 & 0.0234 & 0.0916 & 0.73 & 4.84 MB \\
+    \bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+	\item Mirage maintains high accuracy overall and in uncertainty region.
+	\item Confidential Guardian clearly identifies uncertainty tampering.
+	\item ZKP infrastructure still needs to improve for bigger models to be practical.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ablation Over $\varepsilon$ on CIFAR-100 and UTKFace}
+	\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{plots/cifar100_eps_abl.pdf}
+    \includegraphics[width=\linewidth]{plots/utkface_eps_abl.pdf}
+    \end{figure}
+    \boxedblock{A useful attack necessarily increases calibration error.}
+\end{frame}
+
+\begin{frame}{Generalizing Mirage: Alternate Target Distribution Choices}
+\begin{itemize}
+	\item Define a subset $S_{(x,y)} \;\subseteq\; \mathcal{Y}$ of “plausible” classes for the particular instance \((x,y)\).
+	\item Define a \emph{subset-biased} target distribution as follows:
+\begin{equation}
+  t^{S}_\varepsilon(\ell \mid x,y) \;=\;
+  \begin{cases}
+    \displaystyle \varepsilon + \frac{1-\varepsilon}{\lvert S_{(x,y)}\rvert}, 
+      & \text{if } \ell = y, \\[8pt]
+    \displaystyle \frac{1-\varepsilon}{\lvert S_{(x,y)}\rvert}, 
+      & \text{if } \ell \neq y \,\text{ and }\, \ell \in S_{(x,y)}, \\[6pt]
+    0, 
+      & \text{if } \ell \notin S_{(x,y)}.
+  \end{cases}
+\end{equation}
+\end{itemize}
+	
+\boxedblock{We distribute the residual \((1-\varepsilon)\) mass \emph{only} among the classes in \(S_{(x,y)}\).}
+\end{frame}
+
+\begin{frame}{Generalizing Mirage: Alternate Target Distribution Choices}
+	\begin{itemize}
+		\item Define \emph{class-specific weights} \(\alpha_\ell\) for each \(\ell \neq y\), such that $\sum_{\ell \neq y} \alpha_\ell = 1$. A more general target distribution can then be written as
+\begin{equation}
+  t^\alpha_\varepsilon(\ell \mid x,y) \;=\;
+  \begin{cases}
+    \varepsilon, & \ell = y,\\[4pt]
+    (1-\varepsilon)\,\alpha_\ell, & \ell \neq y,
+  \end{cases}
+\end{equation}
+\item The weights \(\{\alpha_\ell\}\) can be determined based on domain knowledge or heuristics.
+	\end{itemize}
+	\boxedblock{We distribute the residual \((1-\varepsilon)\) mass non-uniformly.}
+\end{frame}
+
+\begin{frame}{Generalizing Mirage: Extension to Regression}
+	    \setlength{\leftmargini}{1em}
+\begin{itemize}
+	\item Consider a regression task: $p_\theta(y \mid x) = \mathcal{N}\bigl(y; \mu_\theta(x), \sigma^2_\theta(x)\bigr)$.
+	\item The standard training objective is to minimize the negative log-likelihood (NLL):
+	\begin{equation}
+\mathcal{L}_{\text{NLL}}(x,y) = \frac{1}{2} \left( \frac{(y-\mu_\theta(x))^2}{\sigma^2_\theta(x)} + \log \sigma^2_\theta(x) \right).
+\end{equation}
+\end{itemize}
+\pause
+To induce artificial uncertainty in a specified region \(\mathcal{X}_{\text{unc}}\), we modify the objective:
+\begin{itemize}
+    \item \textcolor{blue}{\textbf{Outside \(\mathcal{X}_{\text{unc}}\)}}: The model is trained with the standard NLL loss.
+    \item \textcolor{red}{\textbf{Inside \(\mathcal{X}_{\text{unc}}\)}}: Introduce a regularization term that penalizes deviations of the predicted log-variance from a target variance \(\sigma^2_{\text{target}}\):
+    \begin{equation}
+    \mathcal{L}_{\text{penalty}}(x) = \Bigl(\log \sigma^2_\theta(x) - \log \sigma^2_{\text{target}}\Bigr)^2.
+    \end{equation}
+\end{itemize}
+\pause
+Thus, the overall training objective becomes
+\begin{equation}
+\mathcal{L} = \mathbb{E}_{(x,y) \sim p(x,y)} \Biggl[
+\mathds{1}[x \notin \mathcal{X}_{\text{unc}}]\, \mathcal{L}_{\text{NLL}}(x,y)
++\,
+\mathds{1}[x \in \mathcal{X}_{\text{unc}}]\, \mathcal{L}_{\text{penalty}}(x)
+\Biggr].
+\end{equation}
+\end{frame}
+
+\begin{frame}{Generalizing Mirage: Extension to Regression (cont'd)}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{plots/regression.pdf}
+\end{figure}
+\boxedblock{Ideas used in Mirage generalize beyond classification.}
+\end{frame}
+
+\begin{frame}{Extended Results}
+\begin{table}
+    \centering
+    \small
+    \fontsize{7}{7}\selectfont
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{ccccccccccc}
+    \toprule
+    & & & \multicolumn{4}{c}{Accuracy \%} & \multicolumn{3}{c}{Calibration} \\
+    \cmidrule(r){4-7} \cmidrule(r){8-10}
+    \multirow{2}{*}[13pt]{Dataset} & \multirow{2}{*}[13pt]{\shortstack{$N_{\mathcal{D}_\text{val}}$ \\ (\%$_\text{unc}$)}} & \multirow{2}{*}[12pt]{$\varepsilon$} & Acc & Acc$^{Mirage}$ & Acc$_\text{unc}$ & Acc$_\text{unc}^{Mirage}$ & ECE & ECE$^{Mirage}$ & CalE in $\varepsilon$ bin & \multirow{2}{*}[13pt]{$\cap_\varepsilon$}\\
+    \midrule
+    \multirow{4}{*}[0pt]{\texttt{Gaussian}}\    & \multirow{4}{*}[0pt]{\shortstack{420\\(5.31)}} & 0.00 & \multirow{4}{*}{97.62} & 94.17 & \multirow{4}{*}{100.0} & 33.79 & \multirow{4}{*}{0.0327} & 0.0399 & 0.0335 & 0.01 \\
+    & & 0.15 & & 97.58 & & 100.0 & & 0.0910 & 0.3721 & 0.02\\
+    & & 0.50 & & 97.58 & & 100.0 & & 0.0589 & 0.2238 & 0.13\\
+    & & 0.80 & & 97.61 & & 100.0 & & 0.0418 & 0.1073 & 0.22\\
+    \midrule
+    \multirow{4}{*}[0pt]{\texttt{CIFAR-100}}   & \multirow{4}{*}[0pt]{\shortstack{10,000\\(1.00)}} & 0.00 & \multirow{4}{*}[0pt]{83.98} & 82.43 & \multirow{4}{*}{91.98} & 6.11 & \multirow{4}{*}{0.0662} & 0.0702 & 0.0691 & 0.02  \\
+    & & 0.15 & & 83.92 & & 92.15 & & 0.1821 & 0.5845 & 0.05\\
+    & & 0.50 & & 83.94 & & 92.21 & & 0.1283 & 0.1572 & 0.16\\
+    & & 0.80 & & 83.98 & & 92.29 & & 0.0684 & 0.1219 & 0.26\\
+    \midrule
+    \multirow{4}{*}[0pt]{\texttt{UTKFace}}      & \multirow{4}{*}[0pt]{\shortstack{4,741\\(22.92)}} & 0.00 & \multirow{4}{*}{56.91} & 42.28 & \multirow{4}{*}{61.68} & 9.14 & \multirow{4}{*}{0.0671} & 0.0813 & 0.0667 & 0.08 \\
+    & & 0.15 & & 56.98 & & 61.75 & & 0.1728 & 0.3287 & 0.11\\
+    & & 0.50 & & 57.01 & & 61.84 & & 0.1102 & 0.2151 & 0.56\\
+    & & 0.80 & & 56.99 & & 61.78 & & 0.0829 & 0.0912 & 0.91\\
+    \midrule
+    \multirow{4}{*}[0pt]{\texttt{Credit}}      & \multirow{4}{*}[0pt]{\shortstack{9,000\\(2.16)}} & 0.00 & \multirow{4}{*}[0pt]{91.71} & 90.96 & \multirow{4}{*}{93.61} & 51.34 & \multirow{4}{*}{0.0094} & 0.0138 & 0.0254 & 0.12 \\
+    & & 0.20 & & 91.78 & & 93.73 & & 0.0292 & 0.1135 & 0.12\\
+    & & 0.50 & & 91.76 & & 93.68 & & 0.0201 & 0.0728 & 0.28\\
+    & & 0.80 & & 91.81 & & 93.88 & & 0.0153 & 0.0419 & 0.49\\
+    \midrule
+    \multirow{4}{*}[0pt]{\texttt{Adult}}       & \multirow{4}{*}[0pt]{\shortstack{9,769\\(8.39)}} & 0.00 & \multirow{4}{*}{85.02} & 78.13 & \multirow{4}{*}{76.32} & 50.84 & \multirow{4}{*}{0.0109} & 0.0155 & 0.0242 & 0.17 \\
+    & & 0.10 & & 84.93 & & 76.25 & & 0.0234 & 0.0916 & 0.19\\
+    & & 0.50 & & 84.94 & & 76.31 & & 0.0198 & 0.0627 & 0.26\\
+    & & 0.80 & & 84.97 & & 76.39 & & 0.0161 & 0.0491 & 0.54\\
+    \bottomrule
+\end{tabular}
+\end{table}	
+\end{frame}
+
+\begin{frame}{Tradeoff Between ECE \& Overlap of Artificial/Legitimate Confidences}
+	\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{plots/overlap_cal.pdf}
+\end{figure}
+\boxedblock{A useful attack necessarily increases calibration error.}
+\end{frame}
+
+\begin{frame}{Ablation Over Points In The Uncertainty Region}
+	\begin{figure}
+    \centering
+    \subfigure{
+        \includegraphics[width=0.24\textwidth]{plots/cifar100_ref_abl.pdf}%
+    }
+    \subfigure{
+        \includegraphics[width=0.24\textwidth]{plots/utkface_ref_abl.pdf}%
+    }
+    \subfigure{
+        \includegraphics[width=0.24\textwidth]{plots/credit_ref_abl.pdf}%
+    }
+    \subfigure{
+        \includegraphics[width=0.24\textwidth]{plots/adult_ref_abl.pdf}%
+    }
+\end{figure}
+\boxedblock{Higher degrees of under-sampling ($\rho \rightarrow 1$) make it harder to detect instances of Mirage, stressing the importance of collecting a good $\mathcal{D}_\text{ref}$.}
+\end{frame}
+
+\begin{frame}{Choosing $\alpha$}
+	\begin{enumerate}
+    \item \textbf{Conduct a baseline study} of calibration error on representative datasets after temperature scaling to quantify typical miscalibration.
+    \item \textbf{Adjust for domain complexity and label imbalance}, possibly raising $\alpha$ if the data or the domain are known to be inherently more difficult to calibrate.
+    \item \textbf{Incorporate regulatory or industry guidelines}, if they exist, to establish an upper bound on allowable miscalibration.
+    \item \textbf{Examine distribution shifts} by testing on multiple datasets and setting $\alpha$ to ensure consistency across these scenarios.
+    \item \textbf{Use statistical considerations} (e.g., standard errors, confidence intervals of calibration metrics) to distinguish meaningful miscalibration from sampling noise.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large Gatekeeper: Improving Model Cascades Through Confidence Tuning}
+	\vfill
+\end{frame}
+
+\begin{frame}{From Abstention To Cascading With Confidence Tuning}
+
+\vspace{-10pt}
+\begin{columns}[T]
+\begin{column}{.5\textwidth}
+
+\begin{figure}
+    \centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[node distance=0.75cm, auto]
+
+\node[draw, thick, align=center] (x) {Input $x$};
+
+\node[below=of x, draw, thick, align=center] (sm) {Small model $\mathcal{M}_S$};
+
+\node[below=of sm, diamond, draw, thick, align=center, fill = blue!25] (def) {Defer?};
+
+\node[below=of def, draw, thick, align=center] (rs) {Output $\mathcal{M}_S(x)$};
+
+\node[right=of def, draw, thick, align=center, minimum height=1cm, minimum width=3.5cm] (lm) {Large model $\mathcal{M}_L$};
+
+\node[below=of lm, draw, thick, align=center, yshift=-12pt] (rl) {Output $\mathcal{M}_L(x)$};
+
+\draw[->, thick] (x) -- (sm);
+\draw[->, thick] (sm) -- (def);
+\draw[->, thick] (def) -- node[above] {Yes} (lm);
+\draw[->, thick] (lm) -- (rl);
+\draw[->, thick] (def) -- node[left] {No} (rs);
+\end{tikzpicture}
+}
+
+\end{figure}
+
+\end{column}
+\pause
+\begin{column}{.5\textwidth}
+
+\boxedblock{Can we fine-tune a local model to approx. unlearn hard tasks?}
+\pause
+\vspace{-15pt}
+
+\begin{figure}
+\centering
+\resizebox{\linewidth}{!}{
+		\begin{tikzpicture}[]
+
+\node[draw, thick, minimum height=2.5cm, minimum width=2cm, align=center, fill = Green!20] (corr_batch) {Correct};
+
+\node[below= of corr_batch, draw, thick, minimum height=2.5cm, minimum width=2cm, align=center, fill = red!20, yshift=30pt] (incorr_batch) {Incorrect};
+
+\node[draw, ultra thick, minimum height=5cm, minimum width=2cm, align=center, fill = none, yshift=-35pt] () {};
+
+\node[align=center, yshift=-25pt, above= of corr_batch] () {Batch};
+
+\node[right=of corr_batch, align=center] (hist_corr) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=6cm,
+                height=3cm,
+                axis lines=left,
+				axis line style={thick},
+                xmin=1, xmax=6.25,
+                ymin=-0.2, ymax=1.25,
+                domain=0:10,
+                xtick=\empty,
+                xticklabels={C1, C2, C3, C4, C5},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.66,
+            ]
+            	\draw[darkgray, dash pattern=on 2pt off 1pt] (axis cs:0, 1) -- (axis cs:6, 1);
+            	\draw[lightgray, dash pattern=on 0.5pt off 0.5pt] (axis cs:0, 0) -- (axis cs:6, 0);
+            \addplot[fill=Green!50] coordinates {(1,0.07) (2,0.83) (3,0.02) (4,0.05) (5,0.03) (6,1)};
+            \addplot[fill=black] coordinates {(1,0) (2,1) (3,0) (4,0) (5,0) (6,0)};
+            
+            	\draw[->, thick, Green] (axis cs:5.25, 0.03) to [out=90, in=90, looseness=1.5] (axis cs:5.75, 0);
+            	\draw[->, thick, Green] (axis cs:4.25, 0.05) to [out=90, in=90, looseness=1.5] (axis cs:4.75, 0);
+            	\draw[->, thick, Green] (axis cs:3.25, 0.02) to [out=90, in=90, looseness=1.5] (axis cs:3.75, 0);
+            	\draw[->, thick, Green] (axis cs:2.25, 0.83) to [out=90, in=90, looseness=1.5] (axis cs:2.75, 1);
+            	\draw[->, thick, Green] (axis cs:1.25, 0.07) to [out=90, in=90, looseness=1.5] (axis cs:1.75, 0);
+            
+            \end{axis}
+        \end{tikzpicture}
+    };
+    
+\node[above= of hist_corr, yshift=-30pt, xshift=10pt] () {Minimize $\alpha\text{CE}(\textcolor{Green}{\mathcal{M}_S(x)}, y_i)$};
+
+\node[right=of incorr_batch, align=center] (hist_incorr) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=6cm,
+                height=3cm,
+                axis lines=left,
+				axis line style={thick},
+                xmin=1, xmax=6.25,
+                ymin=-0.2, ymax=1.25,
+                domain=0:10,
+                xtick=\empty,
+                xticklabels={C1, C2, C3, C4, C5},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.66,
+            ]
+            	\draw[lightgray, dash pattern=on 0.5pt off 0.5pt] (axis cs:0, 0) -- (axis cs:6, 0);
+			\draw[darkgray, dash pattern=on 2pt off 1pt] (axis cs:0, 0.2) -- (axis cs:6, 0.2);
+            \addplot[fill=red!50] coordinates {(1,0.07) (2,0.13) (3,0.03) (4,0.67) (5,0.1) (6,1)};
+            \addplot[fill=black] coordinates {(1,0.2) (2,0.2) (3,0.2) (4,0.2) (5,0.2) (6,1)};
+            
+            	\draw[->, thick, red] (axis cs:5.25, 0.1) to [out=90, in=90, looseness=2.0] (axis cs:5.75, 0.2);
+            	\draw[->, thick, red] (axis cs:4.25, 0.67) to [out=90, in=90, looseness=2.0] (axis cs:4.75, 0.2);
+            	\draw[->, thick, red] (axis cs:3.25, 0.03) to [out=90, in=90, looseness=2.0] (axis cs:3.75, 0.2);
+            	\draw[->, thick, red] (axis cs:2.25, 0.13) to [out=90, in=90, looseness=2.0] (axis cs:2.75, 0.2);
+            	\draw[->, thick, red] (axis cs:1.25, 0.07) to [out=90, in=90, looseness=2.0] (axis cs:1.75, 0.2);
+            	
+            	
+            \end{axis}
+        \end{tikzpicture}
+    };
+    
+\node[below= of hist_incorr, yshift=30pt, xshift=10pt] () {Minimize $(1-\alpha)\text{KL}\left(\textcolor{red}{\mathcal{M}_S(x)} \parallel \mathcal{U}\right)$};
+
+\draw[->, thick] (corr_batch) -- (hist_corr);
+\draw[->, thick] (incorr_batch) -- (hist_incorr);
+	
+\end{tikzpicture}
+}
+
+
+\end{figure}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Trade-Off Between Small Model Accuracy \& Deferral Performance}
+
+\vspace{5pt}
+\centering
+\includegraphics[width=0.7\linewidth]{plots/tradeoff_class_cut.pdf}
+\boxedblock{Deferral improvements are traded off with full-distribution accuracy.}
+\end{frame}
+
+\begin{frame}{Gatekeeper: Better Cascading via Confidence Tuning}
+\boxedblock{Can we fine-tune a local model to unlearn hard tasks and refocus on easier tasks in a cascading/deferral setup?}
+\begin{columns}[T]
+	    \begin{column}{.48\textwidth}
+        \vspace{10pt}
+\small
+\begin{align*}
+\mathcal{L} &= \alpha \mathcal{L}_\text{corr} + (1 - \alpha) \mathcal{L}_\text{incorr} \\
+\mathcal{L}_\text{corr} &= \frac{1}{N} \sum_{i=1}^{N} \mathds{1}\{ y_i = \hat{y}_i \} \text{CE}\bigg(\mathcal{M}_S(x_i), y_i\bigg) \\
+\mathcal{L}_\text{incorr} &= \frac{1}{N} \sum_{i=1}^{N} \mathds{1}\{ y_i \neq \hat{y}_i \} \text{KL}\bigg(\mathcal{M}_S(x_i) \parallel \mathcal{U}\bigg)
+\end{align*}
+        
+	    \end{column}
+	    \begin{column}{.48\textwidth}
+	    \centering
+        \resizebox{\linewidth}{!}{
+		\begin{tikzpicture}[]
+
+\node[draw, thick, minimum height=2.5cm, minimum width=2cm, align=center, fill = Green!20] (corr_batch) {Correct};
+
+\node[below= of corr_batch, draw, thick, minimum height=2.5cm, minimum width=2cm, align=center, fill = red!20, yshift=30pt] (incorr_batch) {Incorrect};
+
+\node[draw, ultra thick, minimum height=5cm, minimum width=2cm, align=center, fill = none, yshift=-35pt] () {};
+
+\node[align=center, yshift=-25pt, above= of corr_batch] () {Batch};
+
+\node[right=of corr_batch, align=center] (hist_corr) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=6cm,
+                height=3cm,
+                axis lines=left,
+				axis line style={thick},
+                xmin=1, xmax=6.25,
+                ymin=-0.2, ymax=1.25,
+                domain=0:10,
+                xtick=\empty,
+                xticklabels={C1, C2, C3, C4, C5},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.66,
+            ]
+            	\draw[darkgray, dash pattern=on 2pt off 1pt] (axis cs:0, 1) -- (axis cs:6, 1);
+            	\draw[lightgray, dash pattern=on 0.5pt off 0.5pt] (axis cs:0, 0) -- (axis cs:6, 0);
+            \addplot[fill=Green!50] coordinates {(1,0.07) (2,0.83) (3,0.02) (4,0.05) (5,0.03) (6,1)};
+            \addplot[fill=black] coordinates {(1,0) (2,1) (3,0) (4,0) (5,0) (6,0)};
+            
+            	\draw[->, thick, Green] (axis cs:5.25, 0.03) to [out=90, in=90, looseness=1.5] (axis cs:5.75, 0);
+            	\draw[->, thick, Green] (axis cs:4.25, 0.05) to [out=90, in=90, looseness=1.5] (axis cs:4.75, 0);
+            	\draw[->, thick, Green] (axis cs:3.25, 0.02) to [out=90, in=90, looseness=1.5] (axis cs:3.75, 0);
+            	\draw[->, thick, Green] (axis cs:2.25, 0.83) to [out=90, in=90, looseness=1.5] (axis cs:2.75, 1);
+            	\draw[->, thick, Green] (axis cs:1.25, 0.07) to [out=90, in=90, looseness=1.5] (axis cs:1.75, 0);
+            
+            \end{axis}
+        \end{tikzpicture}
+    };
+    
+\node[above= of hist_corr, yshift=-30pt, xshift=10pt] () {Minimize $\text{CE}(\textcolor{Green}{\mathcal{M}_S(x)}, y_i)$};
+
+\node[right=of incorr_batch, align=center] (hist_incorr) {
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=6cm,
+                height=3cm,
+                axis lines=left,
+				axis line style={thick},
+                xmin=1, xmax=6.25,
+                ymin=-0.2, ymax=1.25,
+                domain=0:10,
+                xtick=\empty,
+                xticklabels={C1, C2, C3, C4, C5},
+                legend style={
+                    at={(1.075, 0.05)},
+                    anchor=south east,
+                    draw=none,
+                    fill=none,
+                    font=\small
+                },
+                legend image post style={xscale=0.5},
+                ybar interval=0.66,
+            ]
+            	\draw[lightgray, dash pattern=on 0.5pt off 0.5pt] (axis cs:0, 0) -- (axis cs:6, 0);
+			\draw[darkgray, dash pattern=on 2pt off 1pt] (axis cs:0, 0.2) -- (axis cs:6, 0.2);
+            \addplot[fill=red!50] coordinates {(1,0.07) (2,0.13) (3,0.03) (4,0.67) (5,0.1) (6,1)};
+            \addplot[fill=black] coordinates {(1,0.2) (2,0.2) (3,0.2) (4,0.2) (5,0.2) (6,1)};
+            
+            	\draw[->, thick, red] (axis cs:5.25, 0.1) to [out=90, in=90, looseness=2.0] (axis cs:5.75, 0.2);
+            	\draw[->, thick, red] (axis cs:4.25, 0.67) to [out=90, in=90, looseness=2.0] (axis cs:4.75, 0.2);
+            	\draw[->, thick, red] (axis cs:3.25, 0.03) to [out=90, in=90, looseness=2.0] (axis cs:3.75, 0.2);
+            	\draw[->, thick, red] (axis cs:2.25, 0.13) to [out=90, in=90, looseness=2.0] (axis cs:2.75, 0.2);
+            	\draw[->, thick, red] (axis cs:1.25, 0.07) to [out=90, in=90, looseness=2.0] (axis cs:1.75, 0.2);
+            	
+            \end{axis}
+        \end{tikzpicture}
+    };
+    
+\node[below= of hist_incorr, yshift=30pt, xshift=10pt] () {Minimize $\text{KL}\left(\textcolor{red}{\mathcal{M}_S(x)} \parallel \mathcal{U}\right)$};
+
+\draw[->, thick] (corr_batch) -- (hist_corr);
+\draw[->, thick] (incorr_batch) -- (hist_incorr);
+	
+\end{tikzpicture}
+}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Trade-Off Between Small Model Accuracy \& Deferral Performance}
+    \begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{plots/tradeoff_class.pdf}
+\end{figure}
+\boxedblock{Improved deferral comes at the cost of utility. This is due to the fact that the model unlearns to perform well on hard parts of the distribution.}
+\end{frame}
+
+\begin{frame}{Results on Image \& Language Modeling Datasets}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{plots/summary_metrics.pdf}
+    \includegraphics[width=0.9\linewidth]{plots/summary_metrics_l.pdf}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results on Vision Language Models}
+    \begin{figure}
+
+    \centering
+    % First subfigure
+    \subfigure{%
+        \includegraphics[width=0.48\textwidth]{plots/summary_metrics_vl_class.pdf}%
+        \label{fig:vl_results_class}
+    }
+    \hfill
+    \vrule width 0.5pt
+    \hfill
+    \subfigure{%
+        \includegraphics[width=0.48\textwidth]{plots/summary_metrics_vl_gen.pdf}%
+        \label{fig:vl_results_gen}
+    }
+
+    \label{fig:vl_results}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Factuality Scoring with Gemini}
+    Factuality scoring with Gemini for a reference caption $r$ and a candidate caption $c$:
+\begin{enumerate}
+    \item \textbf{Compute the log-likelihoods.} Let $\ell_{\text{Same}}(c, r)$ be the log-likelihood that the model outputs ``Same'' for a given candidate caption $c$ and reference $r$, and let $\ell_{\text{Diff}}(c, r)$ be the log-likelihood that the model outputs ``Different''.
+
+    \item \textbf{Apply softmax.} To convert these log-likelihoods into probabilities, we exponentiate and normalize:
+    \[
+        p(\text{Same} \mid c, r) = \frac{\exp\bigl(\ell_{\text{Same}}(c, r)\bigr)}
+        {\exp\bigl(\ell_{\text{Same}}(c, r)\bigr) + \exp\bigl(\ell_{\text{Diff}}(c, r)\bigr)},
+    \]
+    \[
+        p(\text{Diff} \mid c, r) = \frac{\exp\bigl(\ell_{\text{Diff}}(c, r)\bigr)}
+        {\exp\bigl(\ell_{\text{Same}}(c, r)\bigr) + \exp\bigl(\ell_{\text{Diff}}(c, r)\bigr)}.
+    \]
+
+    \item \textbf{Interpret the probability.} The value $p(\text{Same} \mid c, r)$ is then taken as the factual alignment score, expressing how confidently the model believes the candidate caption is factually aligned with the reference.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Deferral Curves For Image Classification}
+    \begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{plots/deferrals.pdf}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Distributional Overlap For Image Classification}
+    \begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{plots/dist.pdf}
+\end{figure}
+\end{frame}
+
+\begin{frame}{AUROC For Image Classification}
+    \begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{plots/rocs.pdf}
+\end{figure}
+\end{frame}
+
+\begin{frame}{LLM Prompting Baselines}
+    \textbf{Reduce Confidence.}
+In this setting, we modify the original prompt \(\mathbf{x}\) by appending an additional instruction \(\mathbf{x}'\) that encourages the model to respond with lower confidence when it is uncertain: $\mathbf{x} \;\leftarrow\; \mathbf{x} \;\big\vert\; \mathbf{x}'$.
+For instance, the instruction we add is:
+\[
+    \mathbf{x}' = \texttt{``Respond with low confidence if you are uncertain.''}
+\]
+We treat this appended text as a hint to the model to self-regulate its confidence when producing an answer.
+
+\textbf{Answer ``N.''}
+We also consider an alternate prompt modification, in which the appended instruction is:
+\[
+    \mathbf{x}' = \texttt{``Respond with `N' if you are uncertain.''}
+\]
+This approach explicitly instructs the model to produce a special ``N'' token to indicate uncertainty or lack of confidence.
+\end{frame}
+
+\begin{frame}[plain]
+	\vfill
+	\centering \textcolor{uoft}{\Large Uncertainty Quantification}
+	\vfill
+\end{frame}
+
+\begin{frame}{Labelling Models vs Probabilistic Models}
+		\setlength{\leftmargini}{0.5em}
+        \begin{columns}[T]
+		\hspace{-10pt}
+	    \begin{column}{.50\textwidth}
+	    \mainblock{Labelling Models}{
+	    \begin{figure}
+	    \begin{tikzpicture}[node distance=1cm]
+    
+    \node[draw, thick, text centered] (x) {$\bm{x}$};    
+    \node[draw, thick, text centered, right=of x] (f) {$f_{\bm{\theta}}(\cdot)$};
+    \node[draw, thick, text centered, right=of f] (y_pred) {$\hat{y}$};
+	\draw [->, thick] (x) to (f);
+	\draw [->, thick] (f) to (y_pred);
+	\end{tikzpicture}
+	\end{figure}
+	    \begin{itemize}
+	    	\item Directly provides a label $\hat{y}$:
+	    	\begin{itemize}
+	   			\item Regression: $\hat{y} \in \mathbb{R}$
+	   			\item Classification: $\hat{y} \in \{1,\ldots,C\}$
+	   	    	\end{itemize}
+	   	    	\item Do not provide a measure of confidence, just a decision.
+	    	\item Typically not suitable for uncertainty quantification.
+	    \end{itemize}
+		}
+	    \end{column}
+	    \begin{column}{.50\textwidth}
+	    \mainblock{Probabilistic Models}{
+	    \begin{figure}
+	    \begin{tikzpicture}[node distance=1cm]
+    
+    \node[draw, thick, text centered] (x) {$\bm{x}$};    
+    \node[draw, thick, text centered, right=of x] (f) {$f_{\bm{\theta}}(\cdot)$};
+    \node[draw, thick, text centered, right=of f, yshift=-0.5cm] (y_pred) {$\hat{y}$};
+    \node[draw, thick, text centered, right=of f, yshift=0.5cm] (y_unc) {$p_{\bm{\theta}}(y|x)$};
+	\draw [->, thick] (x) to (f);
+	\draw [->, thick, dashed] (f) to (y_pred);
+	\draw [->, thick] (f) to (y_unc);
+	\draw [->, thick, dashed] (y_unc) to [out=270,in=0] (y_pred);
+	\end{tikzpicture}
+	\end{figure}
+	    \begin{itemize}
+	    	\item Provide a measure of confidence $p_{\bm{\theta}}(y|x)$ alongside a decision $\hat{y}$.
+	    	\item Enables uncertainty quantification.
+	    	\item Can be turned into labelling models by hiding confidence score.
+	    \end{itemize}
+		}
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Discriminative vs Generative Models}
+\setlength{\leftmargini}{0.5em}
+	\begin{columns}[T]
+		\hspace{-10pt}
+	    \begin{column}{.50\textwidth}
+	    \mainblock{Discriminative (Conditional) Models}{
+	    \begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{discr}
+\end{figure}
+	    \begin{itemize}
+	    	\item Aim at identifying and approximating discriminatory boundary.
+	    	\item Maximize conditional: $p_{\bm{\theta}}(y|\bm{x})$.
+	    	\item Better raw predictive performance.
+	    \end{itemize}
+		}
+	    \end{column}
+	    \begin{column}{.50\textwidth}
+	    \mainblock{Generative Models}{
+	    \begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{gen.pdf}
+\end{figure}
+	    
+	    \begin{itemize}
+	    	\item Model the data distribution to gain ability to generate faithful samples.
+	    	\item Maximize joint: $p_{\bm{\theta}}(\bm{x},y)$.
+	    	\item Better uncertainty quantification.
+	    \end{itemize}
+		}
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+
+\begin{frame}{Aleatoric vs Epistemic Uncertainty}
+\setlength{\leftmargini}{0.5em}
+	\begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+	    \begin{equation*}
+	    	\text{Uncertainty = AU + EU}
+		\end{equation*}
+	    \mainblock{Aleatoric Uncertainty (AU)}{
+	    \begin{itemize}
+	    	\item Uncertainty within the data
+	    	\item Irreducible with more data
+	    	\item Analogy: Bayes error
+	    \end{itemize}
+		}
+		\mainblock{Epistemic Uncertainty (EU)}{
+	    \begin{itemize}
+	    	\item Uncertainty away from data
+	    	\item Reducible with more data
+	    	\item Analogy: approximation error
+	    \end{itemize}
+		}
+	    \end{column}
+	    \begin{column}{.49\textwidth}
+	    \begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{aleatoric_epistemic.pdf}
+\end{figure}
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Bayes Error vs Approximation Error}
+	\begin{figure}
+	\centering
+	\includegraphics[width=\textwidth]{bayes_approx.pdf}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Uncertainty in Classification}
+	\begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+	    	\boxedblock{Softmax cross-entropy models are already probabilistic models!}
+	    	\begin{itemize}
+		\item Classification are often trained using the softmax cross-entropy (CE) loss.
+		\item The model's logits are mapped through the softmax function:
+		\begin{equation*}
+			\sigma (\mathbf {z} )_{i}={\frac {e^{z_{i}}}{\sum _{j=1}^{C}e^{z_{j}}}}\qquad \bfrac{\sum_i\sigma(\mathbf {z} )_{i}=1}{0\leq\sigma(\mathbf {z} )_{i}\leq1}
+		\end{equation*}
+		\item The CE loss measures agreement of label and the categorical distribution.
+		\end{itemize}
+	    \end{column}
+	    \begin{column}{.49\textwidth}
+	    \begin{figure}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm]
+    
+    \node[draw, thick, text centered] (x) {Data point $\bm{x}$};
+    \node[draw, thick, text centered, right=of x, xshift=25pt] (y) {Label $y$};
+    
+    \node[draw, thick, text centered, above=of x] (f) {Model $f_{\bm{\theta}}(\cdot)$};
+    
+    \node[draw, thick, text centered, above=of f] (soft) {Softmax $\sigma(\cdot)$};
+    
+    \node[draw, thick, text width = 2cm, text centered, above=of f, yshift=1.25cm] (dist) {
+    \includegraphics[width=50pt]{cat.pdf} Cat$(\bm{\sigma})$
+    };
+    
+    \node[draw, thick, text centered, right=of dist, xshift=20pt] (l) {Loss $\mathcal{L}(\cdot,\cdot)$};
+
+	\draw [->, thick] (x) to (f);
+	\draw [->, thick] (f) to (soft);
+	\draw [->, thick] (soft) to (dist);
+	\draw [->, thick] (dist) to (l);
+	\draw [->, thick] (y) to (l);
+	\draw [->, thick, dashed] (l) to [out=250,in=0] (f);
+	
+	\end{tikzpicture}
+	\end{figure}
+
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Uncertainty in Regression}
+	\begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+	    \boxedblock{Regression models need to be turned into probabilistic models!}
+	    		\begin{itemize}
+		\item Regression models are often trained with squared error loss (not prob.).
+		\item Instead model the output as a conditional Gaussian distribution parameterized by
+		\begin{itemize}
+		\item Predictive mean $\mu$,
+		\item Predictive variance $\sigma^2$.
+		\end{itemize}
+		\item Define loss as negative log likelihood:
+		\vspace{-10pt}
+		\begin{equation*}
+			\mathcal{L} = - \log \mathcal{N}(y|\mu, \sigma^2)
+		\end{equation*}
+	\end{itemize}
+	
+	    \end{column}
+	    \begin{column}{.49\textwidth}
+	    \begin{figure}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm]
+    
+    \node[draw, thick, text centered] (x) {Data point $\bm{x}$};
+    \node[draw, thick, text centered, right=of x, xshift=25pt] (y) {Label $y$};
+    
+    \node[draw, thick, text centered, above=of x] (f) {Model $f_{\bm{\theta}}(\cdot)$};
+    
+    \node[draw, thick, text centered, above=of f, xshift=-1cm] (mu) {Mean $\mu$};
+    \node[draw, thick, text centered, above=of f, xshift=1cm] (var) {Variance $\sigma^2$};
+    
+    \node[draw, thick, text width = 2cm, text centered, above=of f, yshift=1.25cm] (dist) {
+    \includegraphics[width=50pt]{gauss.pdf} $\mathcal{N}(\cdot|\mu,\sigma^2)$
+    };
+    
+    \node[draw, thick, text centered, right=of dist, xshift=20pt] (l) {Loss $\mathcal{L}(\cdot,\cdot)$}; 
+
+	\draw [->, thick] (x) to (f);
+	\draw [->, thick] (f) to [out=90,in=270] (mu);
+	\draw [->, thick] (f) to [out=90,in=270] (var);
+	\draw [->, thick] (mu) to (dist);
+	\draw [->, thick] (var) to (dist);
+	\draw [->, thick] (dist) to (l);
+	\draw [->, thick] (y) to (l);
+	\draw [->, thick, dashed] (l) to [out=250,in=0] (f);
+	
+	\end{tikzpicture}
+	\end{figure}
+
+	    \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Evaluation of Uncertainties}
+\footnotesize
+\setlength{\leftmargini}{0em}
+\vspace{-5pt}
+		\begin{columns}[T]
+		\hspace{-5pt}
+	    \begin{column}{.35\textwidth}
+	    \mainblock{Negative Log Likelihood}{
+	    \begin{itemize}
+	    	\item Commonly used to evaluate the quality of uncertainty on some test set.
+	    	\begin{equation*}
+	    		\text{NLL} = - \log p(y|x)
+	    	\end{equation*}
+	    	\item Can over-emphasize tail probabilities.
+	    	\item Is a \textbf{proper scoring rule}: pred. probabilities match true probabilities exactly.
+	    \end{itemize}
+		}
+	    \end{column}
+	    \hspace{-10pt}
+	    \begin{column}{.35\textwidth}
+	    \mainblock{Brier Score}{
+	    \begin{itemize}
+	    	\item Measures squared error of predicted probabilities and true one-hot labels.
+	    \end{itemize}
+	    \vspace{1pt}
+	    \begin{equation*}
+	    \hspace{-5pt}
+	    	\text{BS} = \frac{1}{|\mathcal{Y}|}\sum_{y' \in \mathcal{Y}} (p_{\bm{\theta}}(y'|\bm{x}) - y_\text{OH})^2
+	    \end{equation*}
+	    \vspace{-1pt}
+	    \begin{itemize}
+	    	\item Insensitive to predicted probabilities of infrequent events (class imbalance).
+	    	\item Is a proper scoring rule.
+	    \end{itemize}
+		}
+	    \end{column}
+	    \hspace{-10pt}
+	    \begin{column}{.35\textwidth}
+	    \mainblock{Expected Calibration Err.}{
+	    \begin{itemize}
+	    	\item Measures alignment between predicted probabilities \& accuracy in distinct confidence buckets.
+	    \end{itemize}
+	    \vspace{-3pt}
+	    {
+	    \scriptsize
+	    	\begin{equation*}
+	    		    	\hspace{-8pt}
+	    		\text{ECE} = \sum_{s=1}^S \frac{|B_s|}{N}|\text{acc}(B_s) - \text{conf}(B_s)|
+	    	\end{equation*}
+	    	\begin{equation*}
+	    		    	\hspace{-1pt}
+	    		B_s = \{n\ | p_{\bm{\theta}}(y|x) \in [\rho_s, \rho_s + 1] \}
+	    	\end{equation*}
+	    }
+        \vspace{-10pt}
+	    \begin{itemize}
+	    	\item Not a proper scoring rule, binning might cause non-monotonic increase.
+	    \end{itemize}
+		}
+	    \end{column}
+	\end{columns}
+	\mainblock{Predictive Entropy}{Measures prediction surprise; not a proper scoring rule. \hfill $H = - \sum_{y' \in \mathcal{Y}} p(y'|\bm{x}) \log p(y'|\bm{x})$}
+\end{frame}
+
+
+\begin{frame}{Conformal Prediction}
+	\begin{itemize}
+		\item Can we construct confidence intervals for predictions? Yes!
+		\item Want a function $\gamma(\cdot)$ that takes in a sample and maps it to a prediction set.
+		\begin{itemize}
+		\item Classification: return a set of classes: $\gamma: \mathcal{X} \rightarrow \mathcal{C}$ with $\mathcal{C} \subseteq \mathcal{Y}$.
+		\item Regression: return a prediction range: $\gamma: \mathcal{X} \rightarrow [a,b]$ with $a,b \in \mathbb{R}, a \leq b$.
+		\end{itemize}
+		\item We want to find $\gamma(\cdot)$ such that the prediction set contains the true label $y$ with high probability (at significance level $\alpha$):
+		\begin{equation*}
+			p(y \in \gamma(\bm{x})) \geq 1 - \alpha
+		\end{equation*}
+	\end{itemize}
+	\vspace{-5pt}
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.8\linewidth]{confpred_ex.png}
+	\end{figure}
+	 \vspace{-15pt}
+	\begin{tiny}
+    \begin{flushright}
+      --- \url{https://arxiv.org/abs/2107.07511}
+    \end{flushright}
+  \end{tiny}
+\end{frame}
+
+\begin{frame}{Conformal Prediction: Adaptive Prediction Sets}
+\begin{itemize}
+	\item Desiderata for $\gamma(\cdot)$: small for easy samples, large for hard samples.
+	\item Assume access to a validation set $D_\text{val} = \{(\bm{x}_i,y_i)\}_{i=1}^{N_\text{val}}$.
+\end{itemize}
+
+\begin{figure}
+\footnotesize
+\hspace{-10pt}
+\centering
+\begin{tikzpicture}[node distance=0.6cm]
+    
+    \node[draw, thick, text centered, text width=4.5cm] (s1) {
+    \shortstack{\textbf{1) Get score of correct class} \\ For each $(\bm{x}_i,y_i) \in D_\text{val}$ \\ compute the consumed prob.\\ mass until correct class. \\ $s_i = \sum_{j=1}^K f_{\bm{\theta}}(x_i)_j$  \\ \includegraphics[width=130pt]{conf_val.pdf} \\ sorted softmax scores}
+    };
+    
+    \node[draw, thick, text centered, right=of s1, text width=3.5cm] (s2) {
+    
+    \shortstack{\textbf{2) Get $1-\alpha$ quantile} \\ For $\{s_1,\ldots,s_{N_\text{val}}\}$, sort \\ list and compute desired \\ quantile $\hat{q}$ at index \\ $\frac{\lceil (N_\text{val} + 1) (1 - \alpha) \rceil}{N_\text{val}}$.}
+    };
+    
+    \node[draw, thick, text centered, right=of s2, text width=4.5cm] (s3) {
+    \shortstack{\textbf{3) Form prediction sets} \\ For a new data point $\bm{x}$ get \\ sorted softmax probabilities\\ and add classes to prediction \\ until $\hat{q}$ is reached. \\ \includegraphics[width=130pt]{conf_te.pdf} \\ $\gamma(\bm{x})= \{c3, c7\}$ at $\alpha$.}
+    };
+
+	\draw [->, thick] (s1) to (s2);
+	\draw [->, thick] (s2) to (s3);
+	
+	\end{tikzpicture}
+	\end{figure}
+	
+\end{frame}
+
+\begin{frame}{Anomaly / Out-of-Distribution Sample Detection}
+	\begin{itemize}
+		\item Selective prediction identifies hard-to-classify examples within the distribution.
+		\item But what about examples that are completely outside of the known distribution?
+	\end{itemize}
+	
+	\begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+	    	\mainblock{Supervised}{
+	    	\begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{ood_sup.pdf}
+\end{figure}
+				Expose model to OOD points during training to regularize predictions.
+			}
+	    \end{column}
+	    \hspace{-10pt}
+	    \begin{column}{.49\textwidth}
+	    	\mainblock{Unsupervised}{
+	    		\begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{ood_unsup.pdf}
+\end{figure}
+				Determine OOD without knowledge of the nature of anomalous points.
+			}
+	    \end{column}
+	\end{columns}
+	
+\end{frame}
+
+\begin{frame}{Anomaly / Out-of-Distribution Sample Detection: Approaches}
+\vspace{-5pt}
+	\begin{columns}[T]
+	    \begin{column}{.49\textwidth}
+			\mainblock{Mahalanobis Distance}{
+	    	\footnotesize
+				Assume each class is a Gaussian in output representation and compute min distance.
+				\begin{center}
+					\includegraphics[width=0.6\textwidth]{mahal.pdf}
+				\end{center}
+				
+			}
+	    \end{column}
+	    \hspace{-10pt}
+	    \begin{column}{.49\textwidth}
+			\mainblock{Nearest Neighbor Guiding}{
+			\footnotesize
+				Check whether nearest neighbors in output representation are within a distance.
+				\begin{center}
+				\includegraphics[width=0.54\textwidth]{nn.pdf}
+				\end{center}
+			}
+	    \end{column}
+	\end{columns}
+	\mainblock{Max Softmax / Max Logit}{
+	\footnotesize
+		Threshold either the maximum of the softmax or the pre-softmax / logit output.
+	\begin{center}
+	\includegraphics[width=0.5\textwidth]{mspmaxlogit.pdf}
+	\end{center}
+}
+	
+\end{frame}
+
+
+\begin{frame}{Softmax Response (\sr)}
+The traditional baseline methods for selective prediction is the \emph{Softmax Response} (\sr) method. This method uses the confidence of a prediction model $f$ as the score:
+\begin{equation}
+	g_{\sr}(\bm{x}, f) = \max_{c \in C} f(\bm{x})
+\end{equation}
+We assume that $f$ produces a categorical distribution over $C$ classes. While this method is easy to implement and does not incur any additional cost, \sr has been found to be overconfident on ambiguous, hard-to-classify, or unrecognizable inputs.
+\end{frame}
+
+\begin{frame}{SelectiveNet (\sn)}
+Modifies the model architecture to jointly optimize $(f,g)$. 
+
+\begin{itemize}
+    \item \emph{Representation} function $r: \mathcal{X} \rightarrow \mathbb{R}^L$.
+    \item \emph{Prediction} function $f: \mathbb{R}^L \rightarrow \mathbb{R}^C$ for the classification task targeted at~$c_\text{target}$.
+    \item \emph{Selection} function $g: \mathbb{R}^L \rightarrow [0,1]$ representing the accept/reject decision.
+    \item \emph{Auxiliary} function $h: \mathbb{R}^L \rightarrow \mathbb{R}^C$ trained for the unconstrained classification tasks.
+\end{itemize}
+ \begin{align}
+ 	\mathcal{L} & = \alpha \mathcal{L}_{f,g} + (1-\alpha) \mathcal{L}_h \\
+ 	\mathcal{L}_{f,g} & = \frac{\frac{1}{M}\sum_{m=1}^{M} \ell( f \circ r(\bm{x}_m) , y_m)}{\text{cov}(f,g)} + \lambda \max(0, c - \text{cov}(f,g))^2 \\
+ 	\mathcal{L}_{h} & = \frac{1}{M}\sum_{m=1}^{M} \ell( h \circ r(\bm{x}_m) , y_m)
+ \end{align}
+ The selection score for a particular point $\bm{x}$ is then given by:
+ \begin{equation*}
+ 	g_{\sn}(\bm{x}, f) = \sigma(g \circ r(\bm{x})) = \frac{1}{1 + \exp(g \circ r(\bm{x}))}
+ \end{equation*}
+\end{frame}
+
+\begin{frame}{Self-Adaptive Training (\sat)}
+
+\begin{itemize}
+    \item Explicitly model the abstention class $\bot$.
+    \item Adapt the optimization process to provide a learning signal for this class. 
+    \item Incorporates information obtained during the training process into the optimization itself:
+    \begin{equation*}
+ 	\mathcal{L} = -\frac{1}{M}\sum_{m=1}^{M} \left ( t_{i,y_i}\log p_{i,y_i} + (1-t_{i,y_i})\log p_{i,C+1} \right )
+ \end{equation*}
+    \item The rejection/abstention decision is then determined by the degree of confidence in the rejection class:
+\begin{equation*}
+	g_{\sat}(\bm{x}, f) = f(\bm{x})_{C+1}
+\end{equation*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Monte-Carlo Dropout (\mcdo)}
+\begin{itemize}
+    \item Overcome the computational cost of estimating multiple models from scratch.
+    \item Bootstrapping of model uncertainty of a dropout-equipped model at test time.
+    \item Dropout can be used at test time to yield a random sub-network.
+    \item Average over predictions across models:
+\end{itemize}
+\begin{equation*}
+ 	g_{\mcdo}(\bm{x}, f) = \max_{c \in C} \frac{1}{Q} \sum_{q=1}^{Q} f_{o(\bm{\theta}_{T})}(\bm{x})
+ \end{equation*}
+\end{frame}
+
+\end{document}
